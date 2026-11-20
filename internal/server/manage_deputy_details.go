@@ -21,7 +21,6 @@ type ManageDeputyDetailsVars struct {
 func renderTemplateForManageDeputyDetailsGet(tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		app.PageName = "Manage deputy contact details"
-
 		form := sirius.DeputyDetailsForm{
 			Title:                  app.DeputyDetails.Title,
 			FirstName:              app.DeputyDetails.DeputyFirstName,
