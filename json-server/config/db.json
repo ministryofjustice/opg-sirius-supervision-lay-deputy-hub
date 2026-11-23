@@ -8,7 +8,7 @@
       "email": "testemail@hotmail.co.uk",
       "dob": "01/01/1980",
       "salutation": "Mr",
-      "firstname": "Mike",
+      "firstName": "Mike",
       "middleNames": "Jonathon",
       "surname": "Deputy",
       "otherNames": "Michael",
@@ -116,7 +116,6 @@
         "label": "Lay Deputy"
       },
       "deputyNumber": 46382902,
-      "firstname": "Mike",
       "middleName": "Jonathon",
       "deputySubType": {
         "handle": "PERSON"
@@ -1597,6 +1596,40 @@
       }
     }
   ],
+  "death-notification": [
+    {
+      "id": 1
+    },
+    {
+      "id": 2,
+      "proofOfDeathReceived": true,
+      "dateDeathCertificateReceived": "06/11/2026",
+      "dateNotified": "05/11/2026",
+      "notifiedBy": {
+        "handle": "OTHER",
+        "label": "Other"
+      },
+      "notifiedByOther": "Neighbour called the OPG",
+      "notificationMethod": "Phone",
+      "person": {
+        "dateOfDeath": "03/11/2026"
+      }
+    },
+    {
+      "id": 3,
+      "proofOfDeathReceived": false,
+      "dateNotified": "01/01/2025",
+      "notifiedBy": {
+        "handle": "DEPUTY",
+        "label": "Deputy"
+      },
+      "notificationMethod": "Email",
+      "notes": "Minimum death record content",
+      "person": {
+        "dateOfDeath": ""
+      }
+    }
+  ],
   "errors": [
     {
       "id": "contact-details",
@@ -1655,6 +1688,32 @@
           "stringLengthTooLong": ""
         },
         "additionalNotes": {
+          "stringLengthTooLong": ""
+        }
+      }
+    },
+    {
+      "id": "death-record",
+      "validation_errors": {
+        "proofOfDeathReceived": {
+          "isEmpty": ""
+        },
+        "dateOfDeath": {
+          "invalid-lte": ""
+        },
+        "dateNotified": {
+          "invalid-lte": ""
+        },
+        "dateDeathCertificateReceived": {
+          "invalid-lte": ""
+        },
+        "notifiedBy": {
+          "isEmpty": ""
+        },
+        "notificationMethod": {
+          "isEmpty": ""
+        },
+        "notes": {
           "stringLengthTooLong": ""
         }
       }
