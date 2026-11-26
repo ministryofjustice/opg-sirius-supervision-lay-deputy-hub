@@ -3,8 +3,9 @@
     "/deputies/:personId/clients*": "/clients",
     "/deputies/lay/:personId/clients*": "/clients",
     "/timeline/*": "/timeline",
-    "/deputies/:id/contact-details": "/deputies/:id",
     "/deputies/:id/additional-details": "/deputies/:id",
     "/deputies/:id/death-notification": "/death-notification/:id",
-    "/deputies/lay/%d/death-notification": "/success"
+    "/deputies/lay/%d/death-notification": "/success",
+    "/deputies/:id/contact-details": "/deputies/:id",
+    "/users/current": "/users"
 }
