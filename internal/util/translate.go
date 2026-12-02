@@ -70,7 +70,7 @@ var validationMappings = map[string]map[string]pair{
 	"interpreterRequired": {
 		"stringLengthTooLong": pair{"interpreterRequired", "The interpreter requirements must be 255 characters or fewer"},
 	},
-	"notes": {
+	"additionalNotes": {
 		"stringLengthTooLong": pair{"notes", "The additional information must be 1000 characters or fewer"},
 	},
 }
