@@ -36,10 +36,10 @@
       "specialCorrespondenceRequirements": {
         "audioTape": true,
         "largePrint": true,
-        "hearingImpaired": false,
-        "spellingOfNameRequiresCare": false
+        "hearingImpaired": true
       },
-      "interpreterRequired": "",
+      "interpreterRequired": "Interpreter is required for deputy",
+      "additionalNotes": "Deputy has additional notes",
       "canDelete": false,
       "deputyStatus": "Active",
       "orders": [
@@ -91,6 +91,7 @@
       "correspondenceByPhone": false,
       "correspondenceByEmail": false,
       "correspondenceByWelsh": true,
+      "additionalNotes": "Updated additional information",
       "createdDate": "14/09/2026",
       "updatedDate": "2026-09-15T12:13:38+00:00",
       "personType": "Deputy",
@@ -880,12 +881,6 @@
             "oldValue": "",
             "newValue": "1",
             "type": "string"
-          },
-          {
-            "fieldName": "spellingOfNameRequiresCare",
-            "oldValue": "",
-            "newValue": "1",
-            "type": "string"
           }
         ]
       }
@@ -1649,6 +1644,17 @@
           "stringLengthTooLong": ""
         },
         "country": {
+          "stringLengthTooLong": ""
+        }
+      }
+    },
+    {
+      "id": "additional-information",
+      "validation_errors": {
+        "interpreterRequired": {
+          "stringLengthTooLong": ""
+        },
+        "additionalNotes": {
           "stringLengthTooLong": ""
         }
       }
