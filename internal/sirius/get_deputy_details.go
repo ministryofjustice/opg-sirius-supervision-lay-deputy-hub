@@ -13,21 +13,16 @@ type DeputyType struct {
 	Label  string `json:"label"`
 }
 
-type DeputySubType struct {
-	SubType string `json:"handle"`
-}
-
 type SpecialCorrespondenceRequirementsType struct {
-	AudioTape                  bool `json:"audioTape"`
-	LargePrint                 bool `json:"largePrint"`
-	HearingImpaired            bool `json:"hearingImpaired"`
-	SpellingOfNameRequiresCare bool `json:"spellingOfNameRequiresCare"`
+	AudioTape       bool `json:"audioTape"`
+	LargePrint      bool `json:"largePrint"`
+	HearingImpaired bool `json:"hearingImpaired"`
 }
 
 type DeputyDetails struct {
 	ID                                int                                   `json:"id"`
-	Salutation                        string                                `json:"salutation"`
-	DeputyFirstName                   string                                `json:"firstName"`
+	Title                             string                                `json:"salutation"`
+	DeputyFirstName                   string                                `json:"firstname"`
 	DeputyMiddleName                  string                                `json:"middleNames"`
 	DeputySurname                     string                                `json:"surname"`
 	DeputyOtherNames                  string                                `json:"otherNames"`
@@ -50,6 +45,10 @@ type DeputyDetails struct {
 	SpecialCorrespondenceRequirements SpecialCorrespondenceRequirementsType `json:"specialCorrespondenceRequirements"`
 	InterpreterRequired               string                                `json:"interpreterRequired"`
 	CorrespondenceByWelsh             bool                                  `json:"correspondenceByWelsh"`
+	CorrespondenceByEmail             bool                                  `json:"correspondenceByEmail"`
+	CorrespondenceByPhone             bool                                  `json:"correspondenceByPhone"`
+	CorrespondenceByPost              bool                                  `json:"correspondenceByPost"`
+	AdditionalNotes                   string                                `json:"additionalNotes"`
 }
 
 func (d DeputyDetails) ActiveSpecialCorrespondenceRequirements() []string {
@@ -63,9 +62,6 @@ func (d DeputyDetails) ActiveSpecialCorrespondenceRequirements() []string {
 	}
 	if d.SpecialCorrespondenceRequirements.HearingImpaired {
 		requirementsToList = append(requirementsToList, "Hearing impaired")
-	}
-	if d.SpecialCorrespondenceRequirements.SpellingOfNameRequiresCare {
-		requirementsToList = append(requirementsToList, "Spelling of name requires care")
 	}
 	if d.CorrespondenceByWelsh {
 		requirementsToList = append(requirementsToList, "Welsh")

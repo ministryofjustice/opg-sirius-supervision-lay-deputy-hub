@@ -19,7 +19,8 @@ func TestGetDeputyDetailsReturnsDeputy(t *testing.T) {
 		_, _ = w.Write([]byte(`{
 			"id": 1,
 			"salutation": "Mr",
-			"firstName": "Test",
+			"firstname": "Test",
+			"middleNames": "Example",
 			"surname": "Deputy",
 			"otherNames": null,
 			"deputyNumber": 46382901,
@@ -54,8 +55,9 @@ func TestGetDeputyDetailsReturnsDeputy(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, DeputyDetails{
 		ID:               1,
-		Salutation:       "Mr",
+		Title:            "Mr",
 		DeputyFirstName:  "Test",
+		DeputyMiddleName: "Example",
 		DeputySurname:    "Deputy",
 		DeputyOtherNames: "",
 		DeputyNumber:     46382901,
@@ -91,10 +93,8 @@ func TestGetDeputyDetailsReturnsActiveSpecialCorrespondenceRequirements(t *testi
 			"specialCorrespondenceRequirements": {
 				"audioTape": true,
 				"largePrint": false,
-				"hearingImpaired": true,
-				"spellingOfNameRequiresCare": false
-			},
-			"correspondenceByWelsh": true
+				"hearingImpaired": true
+			}
 		}`))
 	}))
 	t.Cleanup(server.Close)
@@ -105,5 +105,5 @@ func TestGetDeputyDetailsReturnsActiveSpecialCorrespondenceRequirements(t *testi
 	deputyDetails, err := client.GetDeputyDetails(getContext(nil), 1)
 
 	require.NoError(t, err)
-	assert.Equal(t, []string{"Audio", "Hearing impaired", "Welsh"}, deputyDetails.ActiveSpecialCorrespondenceRequirements())
+	assert.Equal(t, []string{"Audio", "Hearing impaired"}, deputyDetails.ActiveSpecialCorrespondenceRequirements())
 }

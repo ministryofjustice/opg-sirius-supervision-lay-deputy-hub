@@ -5,4 +5,5 @@
     "/timeline/*": "/timeline",
     "/deputies/:id/death-notification": "/death-notification/:id",
     "/deputies/:id/contact-details": "/deputies/:id"
+    "/deputies/:id/additional-details": "/deputies/:id"
 }

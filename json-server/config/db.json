@@ -8,7 +8,7 @@
       "email": "testemail@hotmail.co.uk",
       "dob": "01/01/1980",
       "salutation": "Mr",
-      "firstName": "Mike",
+      "firstname": "Mike",
       "middleNames": "Jonathon",
       "surname": "Deputy",
       "otherNames": "Michael",
@@ -36,6 +36,68 @@
       "specialCorrespondenceRequirements": {
         "audioTape": true,
         "largePrint": true,
+        "hearingImpaired": true
+      },
+      "interpreterRequired": "Interpreter is required for deputy",
+      "additionalNotes": "Deputy has additional notes",
+      "canDelete": false,
+      "deputyStatus": "Active",
+      "orders": [
+        []
+      ],
+      "previousNames": "",
+      "mobileNumber": "0771 2345678",
+      "eveningNumber": "0115 2767825",
+      "newsletter": false,
+      "deputyType": {
+        "handle": "Lay",
+        "label": "Lay Deputy"
+      },
+      "deputyNumber": 46382901,
+      "firstname": "Mike",
+      "middleName": "Jonathon",
+      "deputySubType": {
+        "handle": "PERSON"
+      },
+      "workPhoneNumber": "0115 876 5574"
+    },
+    {
+      "id": 2,
+      "uId": "7000-0000-2531",
+      "normalizedUid": 700000002531,
+      "homePhoneNumber": "0115 2767825",
+      "email": "testemail@hotmail.co.uk",
+      "dob": "01/01/1980",
+      "salutation": "Mr",
+      "firstname": "Mike",
+      "middleNames": "Jonathon",
+      "surname": "Deputy",
+      "otherNames": "Michael",
+      "addressLine1": "Seax House",
+      "addressLine2": "19 Market Rd",
+      "addressLine3": "",
+      "town": "Chelmsford",
+      "county": "Essex",
+      "postcode": "CM1 1GG",
+      "country": "United Kingdom",
+      "isAirmailRequired": false,
+      "phoneNumber": "0115 876 5574",
+      "executiveCaseManager": {
+        "id": 28,
+        "name": "Lay Deputy Team",
+        "displayName": "Lay Deputy Team"
+      },
+      "correspondenceByPost": false,
+      "correspondenceByPhone": false,
+      "correspondenceByEmail": false,
+      "correspondenceByWelsh": true,
+      "additionalNotes": "Updated additional information",
+      "createdDate": "14/09/2026",
+      "updatedDate": "2026-09-15T12:13:38+00:00",
+      "personType": "Deputy",
+      "specialCorrespondenceRequirements": {
+        "audioTape": true,
+        "largePrint": true,
         "hearingImpaired": false,
         "spellingOfNameRequiresCare": false
       },
@@ -53,7 +115,7 @@
         "handle": "Lay",
         "label": "Lay Deputy"
       },
-      "deputyNumber": 46382901,
+      "deputyNumber": 46382902,
       "firstname": "Mike",
       "middleName": "Jonathon",
       "deputySubType": {
@@ -941,12 +1003,6 @@
             "oldValue": "",
             "newValue": "1",
             "type": "string"
-          },
-          {
-            "fieldName": "spellingOfNameRequiresCare",
-            "oldValue": "",
-            "newValue": "1",
-            "type": "string"
           }
         ]
       }
@@ -1770,6 +1826,12 @@
           "isEmpty": ""
         },
         "notes": {
+      "id": "additional-information",
+      "validation_errors": {
+        "interpreterRequired": {
+          "stringLengthTooLong": ""
+        },
+        "additionalNotes": {
           "stringLengthTooLong": ""
         }
       }
