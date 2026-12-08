@@ -47,16 +47,18 @@ describe("Manage deputy details tab", () => {
     describe("Deputy death record form validation messages", () => {
         it("Displays validation messages at header of page and above individual elements", () => {
             cy.setCookie("fail-route", "death-record");
-            cy.visit("/supervision/deputies/lay/1/record-death");
+            cy.visit("/supervision/deputies/lay/3/record-death");
             cy.get('.govuk-button').click();
 
             cy.get('.govuk-error-summary').should("be.visible");
             cy.get('.govuk-error-summary').should("contain", "Date notified cannot be a future date");
             cy.get('.govuk-error-summary').should("contain", "Date of death cannot be a future date");
-            cy.get('.govuk-error-summary').should("contain", "The note must be 255 characters or fewer");
+            cy.get('.govuk-error-summary').should("contain", "The note must be 1000 characters or fewer");
             cy.get('.govuk-error-summary').should("contain", "Notification method is required and can't be empty");
             cy.get('.govuk-error-summary').should("contain", "Notified by is required and can't be empty");
+            cy.get('.govuk-error-summary').should("contain", "Notified by other must be 255 characters or fewer");
             cy.get('.govuk-error-summary').should("contain", "Proof of death received is required and can't be empty");
+
 
             cy.get('#proof-of-death-true').click();
             cy.get('#name-error-isEmpty').should("contain.text", "Proof of death received is required and can't be empty");
@@ -65,7 +67,10 @@ describe("Manage deputy details tab", () => {
             cy.get('#f-dateDeathCertificateReceived > .govuk-form-group--error > #name-error-invalid-lte').should("contain", "Date proof of death received cannot be a future date");
             cy.get('#f-notifiedBy > #name-error-isEmpty').should("contain", "Notified by is required and can't be empty");
             cy.get('#f-notificationMethod > #name-error-isEmpty').should("contain", "Notification method is required and can't be empty");
-            cy.get('#f-notes > .govuk-form-group > #name-error-stringLengthTooLong').should("contain", "The note must be 255 characters or fewer");
+            cy.get('#f-notes > .govuk-form-group > #name-error-stringLengthTooLong').should("contain", "The note must be 1000 characters or fewer");
+
+            cy.get('#notified-by-other').click();
+            cy.get('#f-notifiedByOther').should("contain", "Notified by other must be 255 characters or fewer");
         })
     });
 });

@@ -56,10 +56,13 @@ var validationMappings = map[string]map[string]pair{
 		"stringLengthTooLong": pair{"mobileNumber", "The mobile number must be 255 characters or fewer"},
 	},
 	"notes": {
-		"stringLengthTooLong": pair{"notes", "The note must be 255 characters or fewer"},
+		"stringLengthTooLong": pair{"notes", "The note must be 1000 characters or fewer"},
 	},
 	"notifiedBy": {
 		"isEmpty": pair{"notifiedBy", "Notified by is required and can't be empty"},
+	},
+	"notifiedByOther": {
+		"stringLengthTooLong": pair{"notifiedByOther", "Notified by other must be 255 characters or fewer"},
 	},
 	"notificationMethod": {
 		"isEmpty": pair{"notificationMethod", "Notification method is required and can't be empty"},

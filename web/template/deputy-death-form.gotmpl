@@ -143,12 +143,20 @@
                                     Other
                                 </label>
                             </div>
-                            <div class="govuk-radios__conditional {{ if ne .DeputyDeathRecord.NotifiedBy.Handle "OTHER" }}hide{{ end }}" id="notified-by-other-text-container">
+                            <div id="f-notifiedByOther"
+                                 class="govuk-radios__conditional {{ if index .Errors "notifiedByOther" }} govuk-form-group--error{{ end }} {{ if ne .DeputyDeathRecord.NotifiedBy.Handle "OTHER" }}hide{{ end }}">
+                                {{ template "error-message" (index .Errors "notifiedByOther") }}
                                 <div class="govuk-form-group">
                                     <label class="govuk-label" for="notified-by-other-text">
                                         Explain who notified the OPG
                                     </label>
-                                    <input class="govuk-input govuk-!-width-one-third" id="notified-by-other-text" name="notified-by-other-text" type="tel">
+                                    <input
+                                        class="govuk-input govuk-!-width-one-third"
+                                        id="notified-by-other-text"
+                                        name="notified-by-other-text"
+                                        type="text"
+                                        {{ if ne .DeputyDeathRecord.NotifiedByOther "" }}value="{{.DeputyDeathRecord.NotifiedByOther}}"{{ end }}
+                                    >
                                 </div>
                             </div>
                         </div>
