@@ -35,22 +35,19 @@ htmx.onLoad((content) => {
 
     htmx.findAll(content, "#notified-by-other").forEach((element) => {
         element.addEventListener("click", () => {
-            htmx.addClass(htmx.find("#notes-optional"), "hide")
-            htmx.removeClass(htmx.find("#notes-required"), "hide")
+            htmx.removeClass(htmx.find("#notified-by-other-text-container"), "hide")
         })
     });
 
     htmx.findAll(content, "#notified-by-co-deputy").forEach((element) => {
         element.addEventListener("click", () => {
-            htmx.addClass(htmx.find("#notes-required"), "hide")
-            htmx.removeClass(htmx.find("#notes-optional"), "hide")
+            htmx.addClass(htmx.find("#notified-by-other-text-container"), "hide")
         })
     });
 
     htmx.findAll(content, "#notified-by-executor").forEach((element) => {
         element.addEventListener("click", () => {
-            htmx.addClass(htmx.find("#notes-required"), "hide")
-            htmx.removeClass(htmx.find("#notes-optional"), "hide")
+            htmx.addClass(htmx.find("#notified-by-other-text-container"), "hide")
         })
     });
 });

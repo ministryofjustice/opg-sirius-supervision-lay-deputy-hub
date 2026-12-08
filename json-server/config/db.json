@@ -1826,13 +1826,15 @@
           "isEmpty": ""
         },
         "notes": {
-      "id": "additional-information",
-      "validation_errors": {
-        "interpreterRequired": {
-          "stringLengthTooLong": ""
-        },
-        "additionalNotes": {
-          "stringLengthTooLong": ""
+          "id": "additional-information",
+          "validation_errors": {
+            "interpreterRequired": {
+              "stringLengthTooLong": ""
+            },
+            "additionalNotes": {
+              "stringLengthTooLong": ""
+            }
+          }
         }
       }
     }

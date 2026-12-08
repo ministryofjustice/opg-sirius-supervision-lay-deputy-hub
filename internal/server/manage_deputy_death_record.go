@@ -52,6 +52,7 @@ func renderTemplateForDeputyDeathPost(client LayDeputyHubClient, tmpl Template) 
 			NotifiedBy: sirius.RefData{
 				Handle: r.PostFormValue("notified-by"),
 			},
+			NotifiedByOther:    r.PostFormValue("notified-by-other-text"),
 			NotificationMethod: r.PostFormValue("notification-method"),
 			Notes:              r.PostFormValue("notes"),
 		}
