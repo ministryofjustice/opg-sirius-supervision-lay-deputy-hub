@@ -1,0 +1,14 @@
+{
+  "specName": "e2e/manage_deputy_death_record.cy.js",
+  "title": "directs from main page and has header for section",
+  "suiteName": "Manage deputy details tab",
+  "testName": "Manage deputy details tab directs from main page and has header for section",
+  "testError": "Timed out retrying after 4050ms: `cy.click()` failed because this element:\n\n`<a href=\"/supervision/deputies/lay/1/record-death\" role=\"button\" draggable=\"false\" class=\"govuk-button moj-button-menu__item govuk-button--secondary\" id=\"record-death\" data-module=\"govuk-button\" data-govuk-button-init=\"\">Record ...</a>`\n\nis being covered by another element:\n\n`<div class=\"highlight\" style=\"position: absolute; margin: 0px; padding: 0px; width: 969px; height: 1224px; top: 6px; left: 6px; transform: none; z-index: 2147483647;\"></div>`\n\nFix this problem, or use {force: true} to disable error checking.",
+  "testCommands": [
+    "setCookie Other, other",
+    "setCookie XSRF-TOKEN, abcde",
+    "visit /supervision/deputies/lay/1",
+    "get #record-death",
+    "click "
+  ]
+}

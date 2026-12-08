@@ -51,19 +51,15 @@ func (c *Client) GetDeputyDeathRecord(ctx Context, DeputyID int) (DeputyDeathRec
 
 	err = json.NewDecoder(resp.Body).Decode(&r)
 
-	notes := r.NotifiedByOther
-	if r.NotifiedByOther == "" {
-		notes = r.Notes
-	}
-
 	v := DeputyDeathRecord{
 		DeputyID:                      DeputyID,
 		ProofOfDeathReceived:          fmt.Sprintf("%v", r.ProofOfDeathReceived),
 		DateDeathCertificateReceieved: r.DateDeathCertificateReceived,
 		DateNotified:                  r.DateNotified,
 		NotifiedBy:                    r.NotifiedBy,
+		NotifiedByOther:               r.NotifiedByOther,
 		NotificationMethod:            strings.ToUpper(r.NotificationMethod),
-		Notes:                         notes,
+		Notes:                         r.Notes,
 		DateOfDeath:                   r.Person.DateOfDeath,
 	}
 	return v, err
