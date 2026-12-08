@@ -140,8 +140,16 @@
                                    value="OTHER"
                                 >
                                 <label class="govuk-label govuk-radios__label" for="notified-by-other">
-                                    Other - Explain in notes
+                                    Other
                                 </label>
+                            </div>
+                            <div class="govuk-radios__conditional {{ if ne .DeputyDeathRecord.NotifiedBy.Handle "OTHER" }}hide{{ end }}" id="notified-by-other-text-container">
+                                <div class="govuk-form-group">
+                                    <label class="govuk-label" for="notified-by-other-text">
+                                        Explain who notified the OPG
+                                    </label>
+                                    <input class="govuk-input govuk-!-width-one-third" id="notified-by-other-text" name="notified-by-other-text" type="tel">
+                                </div>
                             </div>
                         </div>
                     </fieldset>
@@ -194,13 +202,10 @@
                     id="f-notes"
                     class="govuk-character-count"
                     data-module="govuk-character-count"
-                    data-maxlength="255">
+                    data-maxlength="1000">
                     <div class="govuk-form-group{{ if index .Errors "notes" }} govuk-form-group--error{{ end }}">
-                        <label class="govuk-label {{ if eq .DeputyDeathRecord.NotifiedBy.Handle "OTHER" }}hide{{ end }}" for="notes" id="notes-optional">
+                        <label class="govuk-label" for="notes" id="notes-optional">
                             Notes (optional)
-                        </label>
-                        <label class="govuk-label {{ if ne .DeputyDeathRecord.NotifiedBy.Handle "OTHER" }}hide{{ end }}" for="notes" id="notes-required">
-                            Notes
                         </label>
                         {{ template "error-message" (index .Errors "notes") }}
                         <textarea
@@ -214,7 +219,7 @@
                             class="govuk-hint govuk-character-count__message"
                             aria-live="polite"
                             aria-label="Character count">
-                            You have 255 characters remaining
+                            You have 1000 characters remaining
                         </div>
                     </div>
                 </div>

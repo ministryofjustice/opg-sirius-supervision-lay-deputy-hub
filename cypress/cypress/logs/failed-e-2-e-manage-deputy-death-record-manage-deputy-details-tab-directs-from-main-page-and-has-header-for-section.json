@@ -1,0 +1,12 @@
+{
+  "specName": "e2e/manage_deputy_death_record.cy.js",
+  "title": "directs from main page and has header for section",
+  "suiteName": "Manage deputy details tab",
+  "testName": "Manage deputy details tab directs from main page and has header for section",
+  "testError": "`cy.visit()` failed trying to load:\n\nhttp://localhost:1234/supervision/deputies/lay/1\n\nThe response we received from your web server was:\n\n  > 500: Internal Server Error\n\nThis was considered a failure because the status code was not `2xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`",
+  "testCommands": [
+    "setCookie Other, other",
+    "setCookie XSRF-TOKEN, abcde",
+    "visit /supervision/deputies/lay/1"
+  ]
+}

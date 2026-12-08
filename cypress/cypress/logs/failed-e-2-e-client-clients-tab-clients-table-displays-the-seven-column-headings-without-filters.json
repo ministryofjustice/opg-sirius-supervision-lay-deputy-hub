@@ -1,0 +1,12 @@
+{
+  "specName": "e2e/client.cy.js",
+  "title": "displays the seven column headings without filters",
+  "suiteName": "clients table",
+  "testName": "Clients tab clients table displays the seven column headings without filters",
+  "testError": "`cy.visit()` failed trying to load:\n\nhttp://localhost:1234/supervision/deputies/lay/1/clients\n\nThe response we received from your web server was:\n\n  > 500: Internal Server Error\n\nThis was considered a failure because the status code was not `2xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `clients table`",
+  "testCommands": [
+    "setCookie Other, other",
+    "setCookie XSRF-TOKEN, abcde",
+    "visit /supervision/deputies/lay/1/clients"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "specName": "e2e/manage_deputy_death_record.cy.js",
+  "title": "Displays validation messages at header of page and above individual elements",
+  "suiteName": "Deputy death record form validation messages",
+  "testName": "Manage deputy details tab Deputy death record form validation messages Displays validation messages at header of page and above individual elements",
+  "testError": "`cy.visit()` failed trying to load:\n\nhttp://localhost:1234/supervision/deputies/lay/1/record-death\n\nThe response we received from your web server was:\n\n  > 500: Internal Server Error\n\nThis was considered a failure because the status code was not `2xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`",
+  "testCommands": [
+    "setCookie Other, other",
+    "setCookie XSRF-TOKEN, abcde",
+    "setCookie fail-route, death-record",
+    "visit /supervision/deputies/lay/1/record-death"
+  ]
+}

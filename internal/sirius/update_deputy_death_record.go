@@ -16,6 +16,7 @@ type DeputyDeathRecord struct {
 	DateDeathCertificateReceieved shared.Date `json:"dateDeathCertificateReceived,omitzero"`
 	DateNotified                  shared.Date `json:"dateNotified,omitzero"`
 	NotifiedBy                    RefData     `json:"notifiedBy"`
+	NotifiedByOther               string      `json:"notifiedByOther,omitempty"`
 	NotificationMethod            string      `json:"notificationMethod,omitempty"`
 	Notes                         string      `json:"notes,omitempty"`
 }

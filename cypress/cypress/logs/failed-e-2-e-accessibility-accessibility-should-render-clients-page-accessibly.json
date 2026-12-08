@@ -1,0 +1,10 @@
+{
+  "specName": "e2e/accessibility.cy.js",
+  "title": "should render Clients page accessibly",
+  "suiteName": "Accessibility",
+  "testName": "Accessibility should render Clients page accessibly",
+  "testError": "`cy.visit()` failed trying to load:\n\nhttp://localhost:1234/supervision/deputies/lay/1/clients\n\nThe response we received from your web server was:\n\n  > 500: Internal Server Error\n\nThis was considered a failure because the status code was not `2xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`",
+  "testCommands": [
+    "visit /supervision/deputies/lay/1/clients"
+  ]
+}
