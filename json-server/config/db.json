@@ -90,7 +90,8 @@
       "correspondenceByPhone": false,
       "correspondenceByEmail": false,
       "correspondenceByWelsh": false,
-      "createdDate": "01/09/2026",
+      "additionalNotes": "Updated additional information",
+      "createdDate": "14/09/2026",
       "updatedDate": "2026-09-15T12:13:38+00:00",
       "personType": "Deputy",
       "specialCorrespondenceRequirements": {
@@ -113,11 +114,11 @@
         "label": "Lay Deputy"
       },
       "deputyNumber": 46382902,
+      "middleName": "Jonathon",
       "deputySubType": {
         "handle": "PERSON"
       },
-      "workPhoneNumber": "0115 876 5574",
-      "additionalNotes": "Updated additional information"
+      "workPhoneNumber": "0115 876 5574"
     },
     {
       "id": 3,
