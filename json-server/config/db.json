@@ -89,17 +89,18 @@
       "correspondenceByPost": false,
       "correspondenceByPhone": false,
       "correspondenceByEmail": false,
-      "correspondenceByWelsh": false,
+      "correspondenceByWelsh": true,
       "additionalNotes": "Updated additional information",
       "createdDate": "14/09/2026",
       "updatedDate": "2026-09-15T12:13:38+00:00",
       "personType": "Deputy",
       "specialCorrespondenceRequirements": {
         "audioTape": true,
-        "largePrint": false,
-        "hearingImpaired": false
+        "largePrint": true,
+        "hearingImpaired": false,
+        "spellingOfNameRequiresCare": false
       },
-      "interpreterRequired": "Updated interpreter requirements",
+      "interpreterRequired": "",
       "canDelete": false,
       "deputyStatus": "Active",
       "orders": [
