@@ -54,7 +54,6 @@
         "label": "Lay Deputy"
       },
       "deputyNumber": 46382901,
-      "firstname": "Mike",
       "middleName": "Jonathon",
       "deputySubType": {
         "handle": "PERSON"
@@ -66,22 +65,22 @@
       "uId": "7000-0000-2531",
       "normalizedUid": 700000002531,
       "homePhoneNumber": "0115 2767825",
-      "email": "testemail@hotmail.co.uk",
-      "dob": "01/01/1980",
-      "salutation": "Mr",
-      "firstname": "Mike",
-      "middleNames": "Jonathon",
-      "surname": "Deputy",
-      "otherNames": "Michael",
-      "addressLine1": "Seax House",
-      "addressLine2": "19 Market Rd",
-      "addressLine3": "",
-      "town": "Chelmsford",
-      "county": "Essex",
-      "postcode": "CM1 1GG",
-      "country": "United Kingdom",
-      "isAirmailRequired": false,
-      "phoneNumber": "0115 876 5574",
+      "email": "alex@example.com",
+      "dob": "03/02/1985",
+      "salutation": "Dr",
+      "firstname": "Alex",
+      "middleNames": "Jordan",
+      "surname": "Smith",
+      "otherNames": "Alexander",
+      "addressLine1": "New House",
+      "addressLine2": "20 High Street",
+      "addressLine3": "West End",
+      "town": "London",
+      "county": "Greater London",
+      "postcode": "SW1A 1AA",
+      "country": "France",
+      "isAirmailRequired": true,
+      "phoneNumber": "020 7946 0123",
       "executiveCaseManager": {
         "id": 28,
         "name": "Lay Deputy Team",
@@ -90,16 +89,74 @@
       "correspondenceByPost": false,
       "correspondenceByPhone": false,
       "correspondenceByEmail": false,
-      "correspondenceByWelsh": true,
-      "additionalNotes": "Updated additional information",
-      "createdDate": "14/09/2026",
+      "correspondenceByWelsh": false,
+      "createdDate": "01/09/2026",
       "updatedDate": "2026-09-15T12:13:38+00:00",
       "personType": "Deputy",
       "specialCorrespondenceRequirements": {
         "audioTape": true,
-        "largePrint": true,
+        "largePrint": false,
+        "hearingImpaired": false
+      },
+      "interpreterRequired": "Updated interpreter requirements",
+      "canDelete": false,
+      "deputyStatus": "Active",
+      "orders": [
+        []
+      ],
+      "previousNames": "",
+      "mobileNumber": "07700 900123",
+      "eveningNumber": "020 7946 0456",
+      "newsletter": false,
+      "deputyType": {
+        "handle": "Lay",
+        "label": "Lay Deputy"
+      },
+      "deputyNumber": 46382902,
+      "deputySubType": {
+        "handle": "PERSON"
+      },
+      "workPhoneNumber": "0115 876 5574",
+      "additionalNotes": "Updated additional information"
+    },
+    {
+      "id": 3,
+      "uId": "7000-0000-3322",
+      "normalizedUid": 700000002536,
+      "homePhoneNumber": "0115 2887825",
+      "email": "mr@hotmail.co.uk",
+      "dob": "13/06/2001",
+      "salutation": "Mr",
+      "firstName": "Denathor",
+      "middleNames": "",
+      "surname": "Detritis",
+      "otherNames": "",
+      "addressLine1": "Haunted house",
+      "addressLine2": "19 Spooky Rd",
+      "addressLine3": "",
+      "town": "Spookton",
+      "county": "Essex",
+      "postcode": "SP1 1GG",
+      "country": "United Kingdom",
+      "isAirmailRequired": false,
+      "phoneNumber": "0115 876 3322",
+      "executiveCaseManager": {
+        "id": 28,
+        "name": "Lay Deputy Team",
+        "displayName": "Lay Deputy Team"
+      },
+      "correspondenceByPost": false,
+      "correspondenceByPhone": true,
+      "correspondenceByEmail": false,
+      "correspondenceByWelsh": false,
+      "createdDate": "02/09/2026",
+      "updatedDate": "2026-09-01T12:13:38+00:00",
+      "personType": "Deputy",
+      "specialCorrespondenceRequirements": {
+        "audioTape": false,
+        "largePrint": false,
         "hearingImpaired": false,
-        "spellingOfNameRequiresCare": false
+        "spellingOfNameRequiresCare": true
       },
       "interpreterRequired": "",
       "canDelete": false,
@@ -108,20 +165,17 @@
         []
       ],
       "previousNames": "",
-      "mobileNumber": "0771 2345678",
-      "eveningNumber": "0115 2767825",
+      "mobileNumber": "0771 2245678",
+      "eveningNumber": "0115 2227825",
       "newsletter": false,
       "deputyType": {
         "handle": "Lay",
         "label": "Lay Deputy"
       },
-      "deputyNumber": 46382902,
-      "firstname": "Mike",
-      "middleName": "Jonathon",
+      "deputyNumber": 46382901,
       "deputySubType": {
         "handle": "PERSON"
-      },
-      "workPhoneNumber": "0115 876 5574"
+      }
     }
   ],
   "clients": {
@@ -573,6 +627,41 @@
       }
     ]
   },
+  "death-notification": [
+    {
+      "id": 1
+    },
+    {
+      "id": 2,
+      "proofOfDeathReceived": true,
+      "dateDeathCertificateReceived": "06/11/2026",
+      "dateNotified": "05/11/2026",
+      "notifiedBy": {
+        "handle": "OTHER",
+        "label": "Other"
+      },
+      "notifiedByOther": "Neighbour",
+      "notes": "Neighbour called the OPG",
+      "notificationMethod": "Phone",
+      "person": {
+        "dateOfDeath": "03/11/2026"
+      }
+    },
+    {
+      "id": 3,
+      "proofOfDeathReceived": false,
+      "dateNotified": "01/01/2025",
+      "notifiedBy": {
+        "handle": "DEPUTY",
+        "label": "Deputy"
+      },
+      "notificationMethod": "Email",
+      "notes": "Minimum death record content",
+      "person": {
+        "dateOfDeath": ""
+      }
+    }
+  ],
   "timeline": [
     {
       "id": 387,
@@ -1655,6 +1744,35 @@
           "stringLengthTooLong": ""
         },
         "additionalNotes": {
+          "stringLengthTooLong": ""
+        }
+      }
+    },
+    {
+      "id": "death-record",
+      "validation_errors": {
+        "proofOfDeathReceived": {
+          "isEmpty": ""
+        },
+        "dateOfDeath": {
+          "invalid-lte": ""
+        },
+        "dateNotified": {
+          "invalid-lte": ""
+        },
+        "dateDeathCertificateReceived": {
+          "invalid-lte": ""
+        },
+        "notifiedBy": {
+          "isEmpty": ""
+        },
+        "notifiedByOther": {
+          "stringLengthTooLong": ""
+        },
+        "notificationMethod": {
+          "isEmpty": ""
+        },
+        "notes": {
           "stringLengthTooLong": ""
         }
       }
