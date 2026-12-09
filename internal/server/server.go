@@ -17,6 +17,7 @@ type Client interface {
 	LayDeputyHubClient
 	LayDeputyHubInformation
 	DeputyDetailsInformation
+	AdditionalInformationInformation
 }
 
 type Template interface {
