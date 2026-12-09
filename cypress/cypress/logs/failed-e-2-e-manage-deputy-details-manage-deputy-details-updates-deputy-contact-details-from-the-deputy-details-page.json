@@ -1,0 +1,21 @@
+{
+  "specName": "e2e/manage_deputy_details.cy.js",
+  "title": "updates deputy contact details from the deputy details page",
+  "suiteName": "Manage deputy details",
+  "testName": "Manage deputy details updates deputy contact details from the deputy details page",
+  "testError": "Timed out retrying after 4000ms: expected '<input#f-title.govuk-input>' to have value 'Mr', but the value was 'Dr'",
+  "testCommands": [
+    "setCookie Other, other",
+    "setCookie XSRF-TOKEN, abcde",
+    "visit /supervision/deputies/lay/2",
+    "contains a, Manage deputy contact details",
+    "click ",
+    "location pathname",
+    "new url http://localhost:1234/supervision/deputies/lay/2/manage-deputy-details",
+    "assert expected **/supervision/deputies/lay/2/manage-deputy-details** to equal **/supervision/deputies/lay/2/manage-deputy-details**",
+    "get h1",
+    "assert expected **<h1.govuk-heading-l.govuk-!-margin-bottom-0.govuk-!-margin-top-0>** to contain **Manage deputy contact details**",
+    "get [name=\"title\"]",
+    "assert expected **<input#f-title.govuk-input>** to have value **Mr**, but the value was **Dr**"
+  ]
+}
