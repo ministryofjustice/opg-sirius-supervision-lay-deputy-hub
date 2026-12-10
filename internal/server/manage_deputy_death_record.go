@@ -42,36 +42,53 @@ func renderTemplateForDeputyDeathPost(client LayDeputyHubClient, tmpl Template) 
 			AppVars: app,
 		}
 
-		proofOfDeathReceived := r.PostFormValue("proof-of-death")
+		submitButtonValue := r.PostFormValue("delete-deputy-death-record-button")
+		switch submitButtonValue {
+		case "delete-deputy-death-record-button":
 
-		deputyDeathRecordForm := sirius.DeputyDeathRecord{
-			DeputyID:             app.DeputyID(),
-			DateOfDeath:          shared.NewDate(r.PostFormValue("date-of-death")),
-			ProofOfDeathReceived: proofOfDeathReceived,
-			DateNotified:         shared.NewDate(r.PostFormValue("date-notified")),
-			NotifiedBy: sirius.RefData{
-				Handle: r.PostFormValue("notified-by"),
-			},
-			NotifiedByOther:    r.PostFormValue("notified-by-other-text"),
-			NotificationMethod: r.PostFormValue("notification-method"),
-			Notes:              r.PostFormValue("notes"),
+			err := client.DeleteDeputyDeathRecord(ctx, app.DeputyDetails.ID)
+
+			if verr, ok := err.(sirius.ValidationError); ok {
+				vars.Errors = util.RenameErrors(verr.Errors)
+				return tmpl.ExecuteTemplate(w, "page", vars)
+			} else if err != nil {
+				return err
+			}
+
+			return Redirect(fmt.Sprintf("/%d?success=deleteDeathRecord", app.DeputyID()))
+		default:
+
+			proofOfDeathReceived := r.PostFormValue("proof-of-death")
+
+			deputyDeathRecordForm := sirius.DeputyDeathRecord{
+				DeputyID:             app.DeputyID(),
+				DateOfDeath:          shared.NewDate(r.PostFormValue("date-of-death")),
+				ProofOfDeathReceived: proofOfDeathReceived,
+				DateNotified:         shared.NewDate(r.PostFormValue("date-notified")),
+				NotifiedBy: sirius.RefData{
+					Handle: r.PostFormValue("notified-by"),
+				},
+				NotifiedByOther:    r.PostFormValue("notified-by-other-text"),
+				NotificationMethod: r.PostFormValue("notification-method"),
+				Notes:              r.PostFormValue("notes"),
+			}
+
+			//Only add element when form submitted with proof of death true
+			if proofOfDeathReceived == "true" {
+				deputyDeathRecordForm.DateDeathCertificateReceieved = shared.NewDate(r.PostFormValue("date-proof-of-death-received"))
+			}
+
+			err := client.UpdateDeputyDeathRecord(ctx, deputyDeathRecordForm)
+
+			if verr, ok := err.(sirius.ValidationError); ok {
+				vars.Errors = util.RenameErrors(verr.Errors)
+				vars.DeputyDeathRecord = deputyDeathRecordForm
+				return tmpl.ExecuteTemplate(w, "page", vars)
+			} else if err != nil {
+				return err
+			}
+
+			return Redirect(fmt.Sprintf("/%d?success=recordDeath", app.DeputyID()))
 		}
-
-		//Only add element when form submitted with proof of death true
-		if proofOfDeathReceived == "true" {
-			deputyDeathRecordForm.DateDeathCertificateReceieved = shared.NewDate(r.PostFormValue("date-proof-of-death-received"))
-		}
-
-		err := client.UpdateDeputyDeathRecord(ctx, deputyDeathRecordForm)
-
-		if verr, ok := err.(sirius.ValidationError); ok {
-			vars.Errors = util.RenameErrors(verr.Errors)
-			vars.DeputyDeathRecord = deputyDeathRecordForm
-			return tmpl.ExecuteTemplate(w, "page", vars)
-		} else if err != nil {
-			return err
-		}
-
-		return Redirect(fmt.Sprintf("/%d?success=recordDeath", app.DeputyID()))
 	}
 }

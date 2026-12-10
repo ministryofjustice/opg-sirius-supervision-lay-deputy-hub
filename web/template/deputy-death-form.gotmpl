@@ -2,6 +2,7 @@
 
 {{ define "main" }}
     {{ template "lay-deputy-details" . }}
+    {{ template "error-summary" .Errors }}
 
     <header class="title-and-buttons-inline">
         <h1 class="govuk-heading-l  govuk-!-margin-bottom-0  govuk-!-margin-top-0">
@@ -12,7 +13,7 @@
     {{ template "error-summary" .Errors }}
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-one-half">
-            <form id="record-deputy-death-form" method="post" autocomplete="off">
+            <form id="record-deputy-death-form" method="post" autocomplete="off" name="record-deputy-death">
                 <input type="hidden"
                        name="xsrfToken"
                        value="{{ .XSRFToken }}" />
@@ -235,12 +236,31 @@
                     <button
                         class="govuk-button"
                         type="submit"
+                        name="submit-deputy-death-record-button"
                         data-module="govuk-button">
                         Save record a death
                     </button>
                     <a class="govuk-link" href="{{ prefix (printf "/%d" .DeputyDetails.ID) }}">Cancel</a>
                 </div>
             </form>
+            {{ if eq .User.IsManager true }}
+                {{ if or (eq .DeputyDetails.DeputyStatus "Death Notified") (eq .DeputyDetails.DeputyStatus "Deceased")}}
+                    <form id="delete-deputy-death-record-form" method="post" autocomplete="off" name="delete-deputy-death-record">
+                        <input type="hidden"
+                               name="xsrfToken"
+                               value="{{ .XSRFToken }}" />
+                        <button
+                                class="govuk-button govuk-button govuk-button--warning"
+                                type="submit"
+                                name="delete-deputy-death-record-button"
+                                value="delete-deputy-death-record-button"
+                                id="delete-deputy-death-record-button"
+                                data-module="govuk-button">
+                            Delete deputy death record
+                        </button>
+                    </form>
+                {{ end }}
+            {{end }}
         </div>
     </div>
 {{ end }}
