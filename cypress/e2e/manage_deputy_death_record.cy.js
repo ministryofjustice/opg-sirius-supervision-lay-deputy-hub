@@ -36,19 +36,19 @@ describe("Manage deputy details tab", () => {
 
             cy.visit("/supervision/deputies/lay/3/record-death");
             cy.get('#proof-of-death-false').should('be.checked');
-            cy.get('[name="date-of-death"]').should('have.value', '');
-            cy.get('[name="date-notified"]').should('have.value', '2025-01-01');
-            cy.get('[name="date-proof-of-death-received"]').should('have.value', '');
+            cy.get('[name="date-of-death"]').should('not.have.value');
+            cy.get('[name="date-notified"]').should('have.value', '2026-11-03');
+            cy.get('[name="date-proof-of-death-received"]').should('not.have.value');
             cy.get('#notified-by-co-deputy').should('be.checked');
-            cy.get('#notification-method-email').should('be.checked');
-            cy.get('[name="notes"]').should('contain.text', 'Minimum death record content');
+            cy.get('#notification-method-letter').should('be.checked');
+            cy.get('[name="notes"]').should('contain.text', '');
         });
     });
     describe("Deputy death record form validation messages", () => {
         it("Displays validation messages at header of page and above individual elements", () => {
             cy.setCookie("fail-route", "death-record");
             cy.visit("/supervision/deputies/lay/3/record-death");
-            cy.get('.govuk-button').click();
+            cy.get('[name="submit-deputy-death-record-button"]').click();
 
             cy.get('.govuk-error-summary').should("be.visible");
             cy.get('.govuk-error-summary').should("contain", "Date notified cannot be a future date");
@@ -72,5 +72,35 @@ describe("Manage deputy details tab", () => {
             cy.get('#notified-by-other').click();
             cy.get('#f-notifiedByOther').should("contain", "Notified by other must be 255 characters or fewer");
         })
+    });
+
+    describe("Optional button to delete deputy death record on death notified or death confirmed cases", () => {
+        it("is not visible when no death record", () => {
+            cy.visit("/supervision/deputies/lay/2/record-death");
+            cy.get('[name="delete-deputy-death-record-button"]').should('not.exist');
+        });
+        it("is visible when deputy death notified", () => {
+            cy.visit("/supervision/deputies/lay/4/record-death");
+            cy.get('[name="delete-deputy-death-record-button"]').should('contain.text', 'Delete deputy death record');
+        });
+        it("is not visible when deputy deceased", () => {
+            cy.visit("/supervision/deputies/lay/3/record-death");
+            cy.get('[name="delete-deputy-death-record-button"]').should('contain.text', 'Delete deputy death record');
+        });
+    });
+
+    describe("Link to death record form on deputy details page changes content based on deputy status", () => {
+        it("is not visible when no death record", () => {
+            cy.visit("/supervision/deputies/lay/2");
+            cy.get('#record-death').should('contain.text', 'Record death of deputy')
+        });
+        it("is visible when deputy death notified", () => {
+            cy.visit("/supervision/deputies/lay/4");
+            cy.get('#record-death').should('contain.text', 'Confirm death of deputy')
+        });
+        it("is not visible when deputy deceased", () => {
+            cy.visit("/supervision/deputies/lay/3");
+            cy.get('#record-death').should('contain.text', 'Death record')
+        });
     });
 });

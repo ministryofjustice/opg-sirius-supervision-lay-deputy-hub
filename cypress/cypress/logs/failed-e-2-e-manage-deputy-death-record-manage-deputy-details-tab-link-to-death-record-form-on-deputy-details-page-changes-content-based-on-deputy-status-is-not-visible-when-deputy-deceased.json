@@ -1,0 +1,12 @@
+{
+  "specName": "e2e/manage_deputy_death_record.cy.js",
+  "title": "is not visible when deputy deceased",
+  "suiteName": "Link to death record form on deputy details page changes content based on deputy status",
+  "testName": "Manage deputy details tab Link to death record form on deputy details page changes content based on deputy status is not visible when deputy deceased",
+  "testError": "`cy.visit()` failed trying to load:\n\nhttp://localhost:1234/supervision/deputies/lay/record-death\n\nThe response we received from your web server was:\n\n  > 400: Bad Request\n\nThis was considered a failure because the status code was not `2xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`",
+  "testCommands": [
+    "setCookie Other, other",
+    "setCookie XSRF-TOKEN, abcde",
+    "visit /supervision/deputies/lay/record-death"
+  ]
+}

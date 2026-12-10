@@ -42,7 +42,7 @@ func renderTemplateForDeputyDeathPost(client LayDeputyHubClient, tmpl Template) 
 			AppVars: app,
 		}
 
-		submitButtonValue := r.PostFormValue("submit-button")
+		submitButtonValue := r.PostFormValue("delete-deputy-death-record-button")
 		switch submitButtonValue {
 		case "delete-deputy-death-record-button":
 
