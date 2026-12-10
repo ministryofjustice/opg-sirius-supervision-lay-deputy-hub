@@ -18,14 +18,14 @@ func TestUpdateDeputyDeathRecord(t *testing.T) {
 
 	client, _ := NewClient(mockClient, "http://localhost:3000")
 	json := `{
-    "1":                            "id",
-    "2020-02-01":                      "dateOfDeath",
-    "true":                     "proofOfDeathReceived",
-    "2020-02-03":                     "dateDeathCertificateReceived",
-    "2020-02-02":                     "dateNotified",
-    "EXECUTOR":                             "notifiedBy",
-    "LETTER":                           "notificationMethod",
-    "Some notes":                         "notes",
+		"id": 							"1" ,
+		"dateOfDeath": 					"2020-02-01",
+		"proofOfDeathReceived": 		"true",
+		"dateDeathCertificateReceived": "2020-02-03",
+		"dateNotified": 				"2020-02-02",
+		"notifiedBy": 					"EXECUTOR",
+		"notificationMethod": 			"LETTER",
+		"notes": 						"Some notes",
 	}`
 
 	r := io.NopCloser(bytes.NewReader([]byte(json)))
