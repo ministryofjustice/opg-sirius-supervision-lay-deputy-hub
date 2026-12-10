@@ -8,12 +8,6 @@ import (
 	"github.com/ministryofjustice/opg-sirius-lay-deputy-hub/internal/shared"
 )
 
-type UserDetails struct {
-	ID       int      `json:"id"`
-	Roles    []string `json:"roles"`
-	Username string   `json:"displayName"`
-}
-
 func (u User) IsManager() bool {
 	return slices.Contains(u.Roles, "Manager")
 }
