@@ -96,7 +96,7 @@ func TestUpdateDeputyDeathRecord(t *testing.T) {
 
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
-		Path: "/deathRecord",
+		Path: "/death-record",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
@@ -202,4 +202,37 @@ func TestUpdateDeputyDeathRecordHandlesError(t *testing.T) {
 	}, w, r)
 
 	assert.Equal(client.error, err)
+}
+
+func TestDeleteDeputyDeathRecord(t *testing.T) {
+	assert := assert.New(t)
+	client := &mockApiClient{
+		DeathRecord: sirius.DeputyDeathRecord{},
+	}
+	template := &mockTemplates{}
+
+	w := httptest.NewRecorder()
+	r, _ := http.NewRequest(
+		"POST",
+		"/death-record",
+		strings.NewReader("{delete-deputy-death-record-button:'delete-deputy-death-record-button'}"))
+
+	handler := renderTemplateForDeputyDeathPost(client, template)
+	err := handler(AppVars{
+		Path: "/death-record",
+		DeputyDetails: sirius.DeputyDetails{
+			ID:              333,
+			DeputyFirstName: "Test",
+			DeputySurname:   "Deputy",
+			DeputyType: sirius.DeputyType{
+				Handle: "LAY",
+				Label:  "Lay Deputy",
+			},
+		},
+	}, w, r)
+
+	assert.Equal(Redirect("/333?success=deleteDeathRecord"), err)
+
+	resp := w.Result()
+	assert.Equal(http.StatusOK, resp.StatusCode)
 }
