@@ -1,6 +1,7 @@
 node_modules
 cypress/screenshots
-cypress/videos
+cypress/cypress/videos
+cypress/cypress/logs
 tmp
 main
 web/static
