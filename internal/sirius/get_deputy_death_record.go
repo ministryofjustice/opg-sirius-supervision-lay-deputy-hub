@@ -63,5 +63,4 @@ func (c *Client) GetDeputyDeathRecord(ctx Context, DeputyID int) (DeputyDeathRec
 		DateOfDeath:                   r.Person.DateOfDeath,
 	}
 	return v, err
-
 }
