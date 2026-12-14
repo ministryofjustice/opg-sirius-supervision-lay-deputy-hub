@@ -3,6 +3,7 @@ package server
 import (
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 
@@ -87,12 +88,22 @@ func TestUpdateDeputyDeathRecord(t *testing.T) {
 		DeathRecord: sirius.DeputyDeathRecord{},
 	}
 	template := &mockTemplates{}
+	form := url.Values{
+		"date-of-death":                {"2020-01-01"},
+		"proof-of-death":               {"true"},
+		"date-proof-of-death-received": {"2020-02-02"},
+		"date-notified":                {"2020-02-01"},
+		"notified":                     {"DEPUTY"},
+		"notification-method":          {"PHONE"},
+		"notes":                        {"some thoughts here"},
+	}
 
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
 		"/death-record",
-		strings.NewReader("{date-of-death:'2020-01-01', proof-of-death:'true', date-proof-of-death-received:'2020-02-02', date-notified:'2020-02-01', notified-by:'DEPUTY', notification-method:'PHONE', notes:'some thoughts here'}"))
+		strings.NewReader(form.Encode()))
+	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
@@ -130,12 +141,22 @@ func TestUpdateDeputyDeathRecordValidationError(t *testing.T) {
 		Errors: validationErrors,
 	}
 
+	form := url.Values{
+		"date-of-death":                {"2020-01-01"},
+		"proof-of-death":               {"true"},
+		"date-proof-of-death-received": {"2020-02-02"},
+		"date-notified":                {"2020-02-01"},
+		"notified":                     {"DEPUTY"},
+		"notification-method":          {"PHONE"},
+		"notes":                        {"some thoughts here"},
+	}
+
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
 		"/death-record",
-		strings.NewReader("{date-of-death:'2020-01-01', proof-of-death:'true', date-proof-of-death-received:'2020-02-02', date-notified:'2020-02-01', notified-by:'DEPUTY', notification-method:'PHONE', notes:'some thoughts here'}"))
-
+		strings.NewReader(form.Encode()))
+	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
 		Path: "/deathRecord",
@@ -166,7 +187,13 @@ func TestUpdateDeputyDeathRecordValidationError(t *testing.T) {
 		Errors:   util.RenameErrors(validationErrors),
 		PageName: "Record death of Test Deputy",
 		DeputyDeathRecord: sirius.DeputyDeathRecord{
-			DeputyID: 333,
+			DateOfDeath:                   shared.NewDate("2020-01-01"),
+			DateDeathCertificateReceieved: shared.NewDate("2020-02-02"),
+			DateNotified:                  shared.NewDate("2020-02-01"),
+			DeputyID:                      333,
+			ProofOfDeathReceived:          "true",
+			NotificationMethod:            "PHONE",
+			Notes:                         "some thoughts here",
 		},
 	}, template.lastVars)
 
@@ -181,11 +208,22 @@ func TestUpdateDeputyDeathRecordHandlesError(t *testing.T) {
 	template := &mockTemplates{}
 	client.error = sirius.StatusError{Code: 500}
 
+	form := url.Values{
+		"date-of-death":                {"2020-01-01"},
+		"proof-of-death":               {"true"},
+		"date-proof-of-death-received": {"2020-02-02"},
+		"date-notified":                {"2020-02-01"},
+		"notified":                     {"DEPUTY"},
+		"notification-method":          {"PHONE"},
+		"notes":                        {"some thoughts here"},
+	}
+
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
 		"/death-record",
-		strings.NewReader("{date-of-death:'2020-01-01', proof-of-death:'true', date-proof-of-death-received:'2020-02-02', date-notified:'2020-02-01', notified-by:'DEPUTY', notification-method:'PHONE', notes:'some thoughts here'}"))
+		strings.NewReader(form.Encode()))
+	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
@@ -209,13 +247,17 @@ func TestDeleteDeputyDeathRecord(t *testing.T) {
 	client := &mockApiClient{
 		DeathRecord: sirius.DeputyDeathRecord{},
 	}
+
+	form := url.Values{}
+	form.Add("delete-deputy-death-record-button", "delete-deputy-death-record-button")
 	template := &mockTemplates{}
 
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
 		"/death-record",
-		strings.NewReader("{delete-deputy-death-record-button:'delete-deputy-death-record-button'}"))
+		strings.NewReader(form.Encode()))
+	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
@@ -235,4 +277,40 @@ func TestDeleteDeputyDeathRecord(t *testing.T) {
 
 	resp := w.Result()
 	assert.Equal(http.StatusOK, resp.StatusCode)
+}
+
+func TestDeleteDeputyDeathRecordHandlesErrors(t *testing.T) {
+	assert := assert.New(t)
+	client := &mockApiClient{
+		DeathRecord: sirius.DeputyDeathRecord{},
+	}
+
+	form := url.Values{}
+	form.Add("delete-deputy-death-record-button", "delete-deputy-death-record-button")
+
+	template := &mockTemplates{}
+	client.error = sirius.StatusError{Code: 500}
+
+	w := httptest.NewRecorder()
+	r, _ := http.NewRequest(
+		"POST",
+		"/death-record",
+		strings.NewReader(form.Encode()))
+	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
+
+	handler := renderTemplateForDeputyDeathPost(client, template)
+	err := handler(AppVars{
+		Path: "/death-record",
+		DeputyDetails: sirius.DeputyDetails{
+			ID:              333,
+			DeputyFirstName: "Test",
+			DeputySurname:   "Deputy",
+			DeputyType: sirius.DeputyType{
+				Handle: "LAY",
+				Label:  "Lay Deputy",
+			},
+		},
+	}, w, r)
+
+	assert.Equal(client.error, err)
 }
