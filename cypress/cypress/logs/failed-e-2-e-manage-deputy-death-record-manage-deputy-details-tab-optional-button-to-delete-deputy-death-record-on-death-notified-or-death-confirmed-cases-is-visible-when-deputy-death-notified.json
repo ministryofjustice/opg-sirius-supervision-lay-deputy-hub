@@ -1,0 +1,12 @@
+{
+  "specName": "e2e/manage_deputy_death_record.cy.js",
+  "title": "is visible when deputy death notified",
+  "suiteName": "Optional button to delete deputy death record on death notified or death confirmed cases",
+  "testName": "Manage deputy details tab Optional button to delete deputy death record on death notified or death confirmed cases is visible when deputy death notified",
+  "testError": "`cy.visit()` failed trying to load:\n\nhttp://localhost:1234/supervision/deputies/lay/4/record-death\n\nWe attempted to make an http request to this URL but the request failed without a response.\n\nWe received this error at the network level:\n\n  > AggregateError\n\nCommon situations why this would fail:\n  - you don't have internet access\n  - you forgot to run / boot your web server\n  - your web server isn't accessible\n  - you have weird network configuration settings on your computer",
+  "testCommands": [
+    "setCookie Other, other",
+    "setCookie XSRF-TOKEN, abcde",
+    "visit /supervision/deputies/lay/4/record-death"
+  ]
+}

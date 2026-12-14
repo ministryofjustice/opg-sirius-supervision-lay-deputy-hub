@@ -1,0 +1,13 @@
+{
+  "specName": "e2e/manage_deputy_death_record.cy.js",
+  "title": "Displays validation messages at header of page and above individual elements",
+  "suiteName": "Deputy death record form validation messages",
+  "testName": "Manage deputy details tab Deputy death record form validation messages Displays validation messages at header of page and above individual elements",
+  "testError": "`cy.visit()` failed trying to load:\n\nhttp://localhost:1234/supervision/deputies/lay/3/record-death\n\nWe attempted to make an http request to this URL but the request failed without a response.\n\nWe received this error at the network level:\n\n  > AggregateError\n\nCommon situations why this would fail:\n  - you don't have internet access\n  - you forgot to run / boot your web server\n  - your web server isn't accessible\n  - you have weird network configuration settings on your computer",
+  "testCommands": [
+    "setCookie Other, other",
+    "setCookie XSRF-TOKEN, abcde",
+    "setCookie fail-route, death-record",
+    "visit /supervision/deputies/lay/3/record-death"
+  ]
+}

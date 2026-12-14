@@ -36,12 +36,12 @@ describe("Manage deputy details tab", () => {
 
             cy.visit("/supervision/deputies/lay/3/record-death");
             cy.get('#proof-of-death-false').should('be.checked');
-            cy.get('[name="date-of-death"]').should('not.have.value');
-            cy.get('[name="date-notified"]').should('have.value', '2026-11-03');
-            cy.get('[name="date-proof-of-death-received"]').should('not.have.value');
+            cy.get('[name="date-of-death"]').should('have.value', '');
+            cy.get('[name="date-notified"]').should('have.value', '2025-01-01');
+            cy.get('[name="date-proof-of-death-received"]').should('have.value', '');
             cy.get('#notified-by-co-deputy').should('be.checked');
-            cy.get('#notification-method-letter').should('be.checked');
-            cy.get('[name="notes"]').should('contain.text', '');
+            cy.get('#notification-method-email').should('be.checked');
+            cy.get('[name="notes"]').should('contain.text', 'Minimum death record content');
         });
     });
     describe("Deputy death record form validation messages", () => {
