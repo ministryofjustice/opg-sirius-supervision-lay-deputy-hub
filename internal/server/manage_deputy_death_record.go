@@ -2,7 +2,6 @@ package server
 
 import (
 	"fmt"
-	"log/slog"
 	"net/http"
 
 	"github.com/ministryofjustice/opg-sirius-lay-deputy-hub/internal/shared"
@@ -34,7 +33,7 @@ func renderTemplateForDeputyDeathGet(client LayDeputyHubClient, tmpl Template) H
 	}
 }
 
-func renderTemplateForDeputyDeathPost(client LayDeputyHubClient, tmpl Template, logger *slog.Logger) Handler {
+func renderTemplateForDeputyDeathPost(client LayDeputyHubClient, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		ctx := getContext(r)
 		app.PageName = fmt.Sprintf("Record death of %s %s", app.DeputyDetails.DeputyFirstName, app.DeputyDetails.DeputySurname)
