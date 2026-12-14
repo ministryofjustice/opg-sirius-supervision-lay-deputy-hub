@@ -33,11 +33,11 @@ func TestGetDeputyDeathRecord(t *testing.T) {
 	template := &mockTemplates{}
 
 	w := httptest.NewRecorder()
-	r, _ := http.NewRequest("GET", "/death-record", nil)
+	r, _ := http.NewRequest("GET", "/record-death", nil)
 
 	handler := renderTemplateForDeputyDeathGet(client, template)
 	err := handler(AppVars{
-		Path: "/deathRecord",
+		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
@@ -55,7 +55,7 @@ func TestGetDeputyDeathRecord(t *testing.T) {
 	assert.Equal(http.StatusOK, resp.StatusCode)
 	assert.Equal(
 		deputyDeathRecordVars{
-			Path:     "/deathRecord",
+			Path:     "/record-death",
 			PageName: "Record death of Test Deputy",
 			DeputyDetails: sirius.DeputyDetails{
 				ID:              333,
@@ -101,13 +101,13 @@ func TestUpdateDeputyDeathRecord(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
-		"/death-record",
+		"/record-death",
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
-		Path: "/death-record",
+		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
@@ -154,12 +154,12 @@ func TestUpdateDeputyDeathRecordValidationError(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
-		"/death-record",
+		"/record-death",
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
-		Path: "/deathRecord",
+		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
@@ -174,7 +174,7 @@ func TestUpdateDeputyDeathRecordValidationError(t *testing.T) {
 	assert.Equal(1, template.count)
 	assert.Equal("page", template.lastName)
 	assert.Equal(deputyDeathRecordVars{
-		Path: "/deathRecord",
+		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
@@ -221,13 +221,13 @@ func TestUpdateDeputyDeathRecordHandlesError(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
-		"/death-record",
+		"/record-death",
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
-		Path: "/deathRecord",
+		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
@@ -255,13 +255,13 @@ func TestDeleteDeputyDeathRecord(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
-		"/death-record",
+		"/record-death",
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
-		Path: "/death-record",
+		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
@@ -294,13 +294,13 @@ func TestDeleteDeputyDeathRecordHandlesErrors(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"POST",
-		"/death-record",
+		"/record-death",
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
 	handler := renderTemplateForDeputyDeathPost(client, template)
 	err := handler(AppVars{
-		Path: "/death-record",
+		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",

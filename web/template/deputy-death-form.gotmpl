@@ -2,7 +2,6 @@
 
 {{ define "main" }}
     {{ template "lay-deputy-details" . }}
-    {{ template "error-summary" .Errors }}
 
     <header class="title-and-buttons-inline">
         <h1 class="govuk-heading-l  govuk-!-margin-bottom-0  govuk-!-margin-top-0">
@@ -10,6 +9,7 @@
         </h1>
      </header>
 
+    {{ template "error-summary" .Errors }}
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-one-half">
             <form id="record-deputy-death-form" method="post" autocomplete="off" name="record-deputy-death">
