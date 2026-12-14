@@ -27,6 +27,9 @@ var validationMappings = map[string]map[string]pair{
 	"dateDeathCertificateReceived": {
 		"invalid-lte": pair{"dateDeathCertificateReceived", "Date proof of death received cannot be a future date"},
 	},
+	"dob": {
+		"invalid-lte": pair{"dob", "Deputy must be at least 18 years old"},
+	},
 	"dateOfDeath": {
 		"invalid-lte": pair{"dateOfDeath", "Date of death cannot be a future date"},
 	},
