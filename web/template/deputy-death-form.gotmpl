@@ -242,22 +242,18 @@
                     <a class="govuk-link" href="{{ prefix (printf "/%d" .DeputyDetails.ID) }}">Cancel</a>
                 </div>
             </form>
+
             {{ if eq .User.IsManager true }}
                 {{ if or (eq .DeputyDetails.DeputyStatus "Death Notified") (eq .DeputyDetails.DeputyStatus "Deceased")}}
-                    <form id="delete-deputy-death-record-form" method="post" autocomplete="off" name="delete-deputy-death-record">
-                        <input type="hidden"
-                               name="xsrfToken"
-                               value="{{ .XSRFToken }}" />
-                        <button
-                                class="govuk-button govuk-button govuk-button--warning"
-                                type="submit"
-                                name="delete-deputy-death-record-button"
-                                value="delete-deputy-death-record-button"
-                                id="delete-deputy-death-record-button"
-                                data-module="govuk-button">
-                            Delete deputy death record
-                        </button>
-                    </form>
+                <a
+                        href="{{ prefix (printf "/%d/delete-deputy-death-record" .DeputyDetails.ID) }}"
+                        role="button"
+                        id="delete-deputy-death-record-button"
+                        draggable="false"
+                        class="govuk-button govuk-button govuk-button--warning"
+                        data-module="govuk-button">
+                    Delete deputy death record
+                </a>
                 {{ end }}
             {{end }}
         </div>

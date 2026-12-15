@@ -35,7 +35,7 @@ func TestGetDeputyDeathRecord(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest("GET", "/record-death", nil)
 
-	handler := renderTemplateForDeputyDeathGet(client, template)
+	handler := getDeathRecord(client, template)
 	err := handler(AppVars{
 		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
@@ -105,7 +105,7 @@ func TestUpdateDeputyDeathRecord(t *testing.T) {
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
-	handler := renderTemplateForDeputyDeathPost(client, template)
+	handler := updateDeathRecord(client, template)
 	err := handler(AppVars{
 		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
@@ -157,7 +157,7 @@ func TestUpdateDeputyDeathRecordValidationError(t *testing.T) {
 		"/record-death",
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
-	handler := renderTemplateForDeputyDeathPost(client, template)
+	handler := updateDeathRecord(client, template)
 	err := handler(AppVars{
 		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
@@ -225,7 +225,7 @@ func TestUpdateDeputyDeathRecordHandlesError(t *testing.T) {
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
-	handler := renderTemplateForDeputyDeathPost(client, template)
+	handler := updateDeathRecord(client, template)
 	err := handler(AppVars{
 		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
@@ -259,7 +259,7 @@ func TestDeleteDeputyDeathRecord(t *testing.T) {
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
-	handler := renderTemplateForDeputyDeathPost(client, template)
+	handler := updateDeathRecord(client, template)
 	err := handler(AppVars{
 		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{
@@ -298,7 +298,7 @@ func TestDeleteDeputyDeathRecordHandlesErrors(t *testing.T) {
 		strings.NewReader(form.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
-	handler := renderTemplateForDeputyDeathPost(client, template)
+	handler := updateDeathRecord(client, template)
 	err := handler(AppVars{
 		Path: "/record-death",
 		DeputyDetails: sirius.DeputyDetails{

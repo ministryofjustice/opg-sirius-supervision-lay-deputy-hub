@@ -17,7 +17,7 @@ type ManageAdditionalInformationVars struct {
 	Form sirius.AdditionalInformationForm
 }
 
-func renderTemplateForManageAdditionalInformationGet(client AdditionalInformationInformation, tmpl Template) Handler {
+func getAdditionalInformation(client AdditionalInformationInformation, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		app.PageName = "Manage additional information"
 		form := sirius.AdditionalInformationForm{
@@ -33,7 +33,7 @@ func renderTemplateForManageAdditionalInformationGet(client AdditionalInformatio
 	}
 }
 
-func renderTemplateForManageAdditionalInformationPost(client AdditionalInformationInformation, tmpl Template) Handler {
+func updateAdditionalInformation(client AdditionalInformationInformation, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		ctx := getContext(r)
 		app.PageName = "Manage additional information"

@@ -48,7 +48,7 @@ func TestGetManageDeputyDetails(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest("GET", "", nil)
 
-	handler := renderTemplateForManageDeputyDetailsGet(template)
+	handler := getDeputyContactDetails(template)
 	err := handler(app, w, r)
 
 	assert.Nil(err)
@@ -77,7 +77,7 @@ func TestPostManageDeputyDetails(t *testing.T) {
 	r, _ := http.NewRequest("POST", "/123", strings.NewReader(values.Encode()))
 	r.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
-	returnedTemplate := renderTemplateForManageDeputyDetailsPost(client, template)(manageDeputyAppVars, w, r)
+	returnedTemplate := updateDeputyContactDetails(client, template)(manageDeputyAppVars, w, r)
 
 	assert.Equal(Redirect("/123?success=deputyDetails"), returnedTemplate)
 	assert.Equal(sirius.DeputyDetailsForm{
@@ -108,7 +108,7 @@ func TestPostManageDeputyDetailsValidationError(t *testing.T) {
 	r, _ := http.NewRequest("POST", "/123", strings.NewReader("deputy-first-name=Alex&deputy-middle-name=Jordan&deputy-date-of-birth=1985-02-03"))
 	r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 
-	returnedTemplate := renderTemplateForManageDeputyDetailsPost(client, template)(manageDeputyAppVars, w, r)
+	returnedTemplate := updateDeputyContactDetails(client, template)(manageDeputyAppVars, w, r)
 	assert.Nil(returnedTemplate)
 	assert.Equal(1, client.count)
 	assert.Equal(1, template.count)
@@ -137,7 +137,7 @@ func TestManageDeputyDetailsHandlesErrors(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest("POST", "/123", strings.NewReader(""))
 
-	returnedTemplate := renderTemplateForManageDeputyDetailsPost(client, template)(AppVars{}, w, r)
+	returnedTemplate := updateDeputyContactDetails(client, template)(AppVars{}, w, r)
 
 	assert.Equal(client.updateErr, returnedTemplate)
 }

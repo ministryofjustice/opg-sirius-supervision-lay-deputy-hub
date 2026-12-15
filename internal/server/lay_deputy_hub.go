@@ -15,7 +15,7 @@ type deputyHubVars struct {
 	ActiveClientCount int
 }
 
-func renderTemplateForDeputyHub(client LayDeputyHubInformation, tmpl Template) Handler {
+func getDeputyDetails(client LayDeputyHubInformation, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 
 		ctx := getContext(r)
