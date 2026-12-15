@@ -77,15 +77,15 @@ describe("Manage deputy details tab", () => {
     describe("Optional button to delete deputy death record on death notified or death confirmed cases", () => {
         it("is not visible when no death record", () => {
             cy.visit("/supervision/deputies/lay/2/record-death");
-            cy.get('[name="delete-deputy-death-record-button"]').should('not.exist');
+            cy.get('#delete-deputy-death-record-button').should('not.exist');
         });
         it("is visible when deputy death notified", () => {
             cy.visit("/supervision/deputies/lay/4/record-death");
-            cy.get('[name="delete-deputy-death-record-button"]').should('contain.text', 'Delete deputy death record');
+            cy.get('#delete-deputy-death-record-button').should('contain.text', 'Delete deputy death record');
         });
         it("is not visible when deputy deceased", () => {
             cy.visit("/supervision/deputies/lay/3/record-death");
-            cy.get('[name="delete-deputy-death-record-button"]').should('contain.text', 'Delete deputy death record');
+            cy.get('#delete-deputy-death-record-button').should('contain.text', 'Delete deputy death record');
         });
     });
 
