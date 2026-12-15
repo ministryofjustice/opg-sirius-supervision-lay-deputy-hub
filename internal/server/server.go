@@ -38,7 +38,7 @@ func New(logger *slog.Logger, client Client, templates map[string]*template.Temp
 	mux.Handle("GET /{id}/clients", wrap(getClients(client, templates["clients.gotmpl"])))
 	mux.Handle("GET /{id}/record-death", wrap(getDeathRecord(client, templates["deputy-death-form.gotmpl"])))
 	mux.Handle("POST /{id}/record-death", wrap(updateDeathRecord(client, templates["deputy-death-form.gotmpl"])))
-	mux.Handle("POST /{id}/delete-deputy-death-record", wrap(deleteDeathRecord(client, templates["deputy-death-form.gotmpl"])))
+	mux.Handle("GET /{id}/delete-deputy-death-record", wrap(deleteDeathRecord(client, templates["deputy-death-form.gotmpl"])))
 	mux.Handle("GET /{id}/timeline", wrap(getTimeline(client, templates["timeline.gotmpl"])))
 	mux.Handle("GET /{id}/manage-deputy-details", wrap(getDeputyContactDetails(templates["manage-deputy-details.gotmpl"])))
 	mux.Handle("POST /{id}/manage-deputy-details", wrap(updateDeputyContactDetails(client, templates["manage-deputy-details.gotmpl"])))
