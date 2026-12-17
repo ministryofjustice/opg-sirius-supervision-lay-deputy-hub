@@ -245,15 +245,20 @@
 
             {{ if eq .User.IsManager true }}
                 {{ if or (eq .DeputyDetails.DeputyStatus "Death Notified") (eq .DeputyDetails.DeputyStatus "Deceased")}}
-                <a
-                        href="{{ prefix (printf "/%d/delete-deputy-death-record" .DeputyDetails.ID) }}"
-                        role="button"
-                        id="delete-deputy-death-record-button"
-                        draggable="false"
-                        class="govuk-button govuk-button govuk-button--warning"
-                        data-module="govuk-button">
-                    Delete deputy death record
-                </a>
+                    <form method="POST" action="{{ prefix (printf "/%d/death-record/delete" .DeputyDetails.ID) }}">
+                        <input type="hidden"
+                               name="xsrfToken"
+                               value="{{ .XSRFToken }}" />
+                        <button
+                                class="govuk-button govuk-button govuk-button--warning"
+                                type="submit"
+                                name="delete-deputy-death-record-button"
+                                value="delete-deputy-death-record-button"
+                                id="delete-deputy-death-record-button"
+                                data-module="govuk-button">
+                            Delete deputy death record
+                        </button>
+                    </form>
                 {{ end }}
             {{end }}
         </div>

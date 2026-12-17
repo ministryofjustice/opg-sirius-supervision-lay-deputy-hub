@@ -7,7 +7,7 @@ describe("Manage deputy details", () => {
     it("updates deputy contact details from the deputy details page", () => {
         cy.visit("/supervision/deputies/lay/2");
         cy.contains("a", "Manage deputy contact details").click();
-        cy.location("pathname").should("eq", "/supervision/deputies/lay/2/manage-deputy-details");
+        cy.location("pathname").should("eq", "/supervision/deputies/lay/2/deputy-details");
         cy.get("h1").should("contain", "Manage deputy contact details");
 
         cy.get('[name="title"]').should("have.value", "Mr").clear();
@@ -84,7 +84,7 @@ describe("Manage deputy details", () => {
 
     describe("validation", () => {
         it("displays validation messages", () => {
-            cy.visit("/supervision/deputies/lay/2/manage-deputy-details");
+            cy.visit("/supervision/deputies/lay/2/deputy-details");
             cy.setCookie("fail-route", "contact-details");
 
             cy.contains("button", "Save deputy contact details").click();

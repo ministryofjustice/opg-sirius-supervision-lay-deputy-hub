@@ -21,12 +21,12 @@ func TestDeleteDeputyDeathRecord(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"GET",
-		"/record-death",
+		"/death-record",
 		strings.NewReader(""))
 
 	handler := deleteDeathRecord(client, template)
 	err := handler(AppVars{
-		Path: "/record-death",
+		Path: "/death-record",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
@@ -56,12 +56,12 @@ func TestDeleteDeputyDeathRecordHandlesErrors(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest(
 		"GET",
-		"/record-death",
+		"/death-record",
 		strings.NewReader(""))
 
 	handler := deleteDeathRecord(client, template)
 	err := handler(AppVars{
-		Path: "/record-death",
+		Path: "/death-record",
 		DeputyDetails: sirius.DeputyDetails{
 			ID:              333,
 			DeputyFirstName: "Test",
