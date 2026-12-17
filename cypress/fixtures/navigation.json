@@ -1,7 +1,7 @@
 [
     ["Clients", "/supervision/deputies/lay/1/clients"],
     ["Deputy details", "/supervision/deputies/lay/1"],
-    ["Manage deputy details", "/supervision/deputies/lay/1/manage-deputy-details"],
-    ["Manage deputy death record", "/supervision/deputies/lay/1/record-death"],
+    ["Manage deputy details", "/supervision/deputies/lay/1/deputy-details"],
+    ["Manage deputy death record", "/supervision/deputies/lay/1/death-record"],
     ["Timeline", "/supervision/deputies/lay/1/timeline"]
 ]

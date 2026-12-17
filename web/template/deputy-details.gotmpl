@@ -11,7 +11,7 @@
 
         <div class="moj-button-menu">
             <a
-               href="{{ prefix (printf "/%d/record-death" .DeputyDetails.ID) }}"
+               href="{{ prefix (printf "/%d/death-record" .DeputyDetails.ID) }}"
                 role="button"
                 draggable="false"
                 class="govuk-button moj-button-menu__item govuk-button--secondary"
@@ -129,7 +129,7 @@
                     </div>
                 </dl>
                 <a
-                   href="{{ prefix (printf "/%d/manage-deputy-details" .DeputyDetails.ID) }}"
+                   href="{{ prefix (printf "/%d/deputy-details" .DeputyDetails.ID) }}"
                     role="button"
                     draggable="false"
                     class="govuk-button govuk-button--secondary"
@@ -169,7 +169,7 @@
                         </dl>
 
                         <a
-                            href="{{ prefix (printf "/%d/manage-additional-information" .DeputyDetails.ID) }}"
+                            href="{{ prefix (printf "/%d/additional-information" .DeputyDetails.ID) }}"
                             role="button"
                             draggable="false"
                             class="govuk-button govuk-button--secondary">
