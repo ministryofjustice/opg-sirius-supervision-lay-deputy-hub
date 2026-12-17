@@ -162,7 +162,65 @@
       },
       "interpreterRequired": "",
       "canDelete": false,
-      "deputyStatus": "Active",
+      "deputyStatus": "Deceased",
+      "orders": [
+        []
+      ],
+      "previousNames": "",
+      "mobileNumber": "0771 2245678",
+      "eveningNumber": "0115 2227825",
+      "newsletter": false,
+      "deputyType": {
+        "handle": "Lay",
+        "label": "Lay Deputy"
+      },
+      "deputyNumber": 46382901,
+      "deputySubType": {
+        "handle": "PERSON"
+      }
+    },
+    {
+      "id": 4,
+      "uId": "7000-0000-3322",
+      "normalizedUid": 700000002536,
+      "homePhoneNumber": "0115 2887825",
+      "email": "mr@hotmail.co.uk",
+      "dob": "13/06/2001",
+      "salutation": "Mr",
+      "firstName": "Normatron",
+      "middleNames": "",
+      "surname": "Nemisis",
+      "otherNames": "",
+      "addressLine1": "Haunted house",
+      "addressLine2": "19 Spooky Rd",
+      "addressLine3": "",
+      "town": "Spookton",
+      "county": "Essex",
+      "postcode": "SP1 1GG",
+      "country": "United Kingdom",
+      "isAirmailRequired": false,
+      "phoneNumber": "0115 876 3322",
+      "executiveCaseManager": {
+        "id": 28,
+        "name": "Lay Deputy Team",
+        "displayName": "Lay Deputy Team"
+      },
+      "correspondenceByPost": false,
+      "correspondenceByPhone": true,
+      "correspondenceByEmail": false,
+      "correspondenceByWelsh": false,
+      "createdDate": "02/09/2026",
+      "updatedDate": "2026-09-01T12:13:38+00:00",
+      "personType": "Deputy",
+      "specialCorrespondenceRequirements": {
+        "audioTape": false,
+        "largePrint": false,
+        "hearingImpaired": false,
+        "spellingOfNameRequiresCare": true
+      },
+      "interpreterRequired": "",
+      "canDelete": false,
+      "deputyStatus": "Death Notified",
       "orders": [
         []
       ],
@@ -1779,5 +1837,23 @@
         }
       }
     }
-  ]
+  ],
+  "user": {
+    "id": 61,
+    "name": "case",
+    "phoneNumber": "12345678",
+    "teams": [],
+    "displayName": "case manager",
+    "deleted": false,
+    "email": "case.manager@opgtest.com",
+    "firstname": "case",
+    "surname": "manager",
+    "roles": [
+      "OPG User",
+      "Case Manager",
+      "Manager"
+    ],
+    "locked": false,
+    "suspended": false
+  }
 }
