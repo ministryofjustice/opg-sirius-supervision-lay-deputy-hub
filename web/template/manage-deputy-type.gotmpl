@@ -1,0 +1,48 @@
+{{ template "page" . }}
+
+{{ define "main" }}
+    {{ template "lay-deputy-details" . }}
+
+     <header class="title-and-buttons-inline">
+        <h1 class="govuk-heading-l  govuk-!-margin-bottom-0  govuk-!-margin-top-0">
+            {{ .PageName }}
+        </h1>
+    </header>
+    {{ template "error-summary" .Errors }}
+    <form method="post"><input type="hidden" name="xsrfToken" value="{{ .XSRFToken}}" /><div class="govuk-grid-row govuk-!-margin-top-5">
+            <div class="govuk-grid-column-full">
+                <div class="govuk-form-group">
+                    <fieldset class="govuk-fieldset">
+                        <legend class="govuk-fieldset__legend">
+                            Deputy type
+                        </legend>
+                        <div class="govuk-radios" data-module="govuk-radios" data-govuk-radios-init="">
+                            <div class="govuk-radios__item">
+                                <input class="govuk-radios__input" id="type-lay" name="type" {{ if eq .DeputyType "LAY"}}checked{{ end }} type="radio" value="LAY">
+                                <label class="govuk-label govuk-radios__label" for="type-lay">
+                                    Lay
+                                </label>
+                            </div>
+                            <div class="govuk-radios__item">
+                                <input class="govuk-radios__input" id="type-pro" name="type" {{ if eq .DeputyType "PRO"}}checked{{ end }} type="radio" value="PRO">
+                                <label class="govuk-label govuk-radios__label" for="type-pro">
+                                    Professional
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="govuk-button-group govuk-!-margin-top-7" style="max-width: 600px; max-width: 75ch; border-top: 1px solid #b1b4b6; padding-top: 1em;">
+                    <button type="submit" class="govuk-button" data-module="govuk-button" data-govuk-button-init="">
+                        Save deputy type
+                    </button>
+                    <a class="govuk-link" href="{{ prefix (printf "/%d" .DeputyDetails.ID) }}">Cancel</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+
+{{ end }}

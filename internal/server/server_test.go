@@ -64,6 +64,10 @@ func (m mockApiClient) UpdateAdditionalInformation(sirius.Context, int, sirius.A
 	return m.error
 }
 
+func (m mockApiClient) UpdateDeputyType(sirius.Context, int, sirius.DeputyTypeForm) error {
+	return m.error
+}
+
 func TestPagesLoadSuccessfully(t *testing.T) {
 	templates := map[string]*template.Template{
 		"error.gotmpl":          testTemplate(t, "error.gotmpl"),

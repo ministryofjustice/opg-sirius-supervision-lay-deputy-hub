@@ -32,7 +32,7 @@ test-results:
 	mkdir -p -m 0777 test-results .gocache logs cypress/screenshots
 
 unit-test: test-results
-	docker compose run --rm test-runner
+	docker compose run --rm --build test-runner
 
 up: clean build
 	docker compose up -d --wait lay-deputy-hub

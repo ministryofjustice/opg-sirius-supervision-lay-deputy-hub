@@ -49,12 +49,8 @@
       "mobileNumber": "0771 2345678",
       "eveningNumber": "0115 2767825",
       "newsletter": false,
-      "deputyType": {
-        "handle": "Lay",
-        "label": "Lay Deputy"
-      },
+      "deputyType": "PRO",
       "deputyNumber": 46382901,
-      "firstname": "Mike",
       "middleName": "Jonathon",
       "deputySubType": {
         "handle": "PERSON"
@@ -112,11 +108,10 @@
       "eveningNumber": "0115 2767825",
       "newsletter": false,
       "deputyType": {
-        "handle": "Lay",
+        "handle": "LAY",
         "label": "Lay Deputy"
       },
       "deputyNumber": 46382902,
-      "firstname": "Mike",
       "middleName": "Jonathon",
       "deputySubType": {
         "handle": "PERSON"
