@@ -11,7 +11,7 @@ type timelineVars struct {
 	Timeline []sirius.TimelineEvent
 }
 
-func renderTemplateForTimeline(client LayDeputyHubClient, tmpl Template) Handler {
+func getTimeline(client LayDeputyHubClient, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 
 		ctx := getContext(r)

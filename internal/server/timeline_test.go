@@ -129,7 +129,7 @@ func TestNavigateToTimeline(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest("GET", "/timeline", nil)
 
-	handler := renderTemplateForTimeline(client, template)
+	handler := getTimeline(client, template)
 	err := handler(AppVars{
 		Path: "/timeline",
 		DeputyDetails: sirius.DeputyDetails{
@@ -312,7 +312,7 @@ func TestHandlesErrorReturnedByGetDeputyTimeline(t *testing.T) {
 	w := httptest.NewRecorder()
 	r, _ := http.NewRequest("GET", "/path", strings.NewReader(""))
 
-	returnedError := renderTemplateForTimeline(client, template)(AppVars{}, w, r)
+	returnedError := getTimeline(client, template)(AppVars{}, w, r)
 
 	assert.Equal(sirius.StatusError{Code: 500}, returnedError)
 }

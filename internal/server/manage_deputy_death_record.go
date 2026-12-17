@@ -14,7 +14,7 @@ type deputyDeathRecordVars struct {
 	DeputyDeathRecord sirius.DeputyDeathRecord
 }
 
-func renderTemplateForDeputyDeathGet(client LayDeputyHubClient, tmpl Template) Handler {
+func getDeathRecord(client LayDeputyHubClient, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		ctx := getContext(r)
 		app.PageName = fmt.Sprintf("Record death of %s %s", app.DeputyDetails.DeputyFirstName, app.DeputyDetails.DeputySurname)
@@ -33,7 +33,7 @@ func renderTemplateForDeputyDeathGet(client LayDeputyHubClient, tmpl Template) H
 	}
 }
 
-func renderTemplateForDeputyDeathPost(client LayDeputyHubClient, tmpl Template) Handler {
+func updateDeathRecord(client LayDeputyHubClient, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		ctx := getContext(r)
 		app.PageName = fmt.Sprintf("Record death of %s %s", app.DeputyDetails.DeputyFirstName, app.DeputyDetails.DeputySurname)
@@ -73,5 +73,6 @@ func renderTemplateForDeputyDeathPost(client LayDeputyHubClient, tmpl Template) 
 		}
 
 		return Redirect(fmt.Sprintf("/%d?success=recordDeath", app.DeputyID()))
+
 	}
 }

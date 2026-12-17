@@ -15,7 +15,7 @@ type deputyHubVars struct {
 	ActiveClientCount int
 }
 
-func renderTemplateForDeputyHub(client LayDeputyHubInformation, tmpl Template) Handler {
+func getDeputyDetails(client LayDeputyHubInformation, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 
 		ctx := getContext(r)
@@ -34,8 +34,12 @@ func renderTemplateForDeputyHub(client LayDeputyHubInformation, tmpl Template) H
 		var successMessage string
 
 		switch r.URL.Query().Get("success") {
+		case "additionalDetails":
+			successMessage = "Additional details updated"
 		case "deputyDetails":
 			successMessage = "Deputy details updated"
+		case "deleteDeathRecord":
+			successMessage = "Deputy death record deleted"
 		case "recordDeath":
 			successMessage = "Deputy death record updated"
 		default:
