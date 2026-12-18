@@ -18,7 +18,7 @@ type ManageDeputyDetailsVars struct {
 	Form sirius.DeputyDetailsForm
 }
 
-func renderTemplateForManageDeputyDetailsGet(tmpl Template) Handler {
+func getDeputyContactDetails(tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		app.PageName = "Manage deputy contact details"
 		form := sirius.DeputyDetailsForm{
@@ -47,7 +47,7 @@ func renderTemplateForManageDeputyDetailsGet(tmpl Template) Handler {
 	}
 }
 
-func renderTemplateForManageDeputyDetailsPost(client DeputyDetailsInformation, tmpl Template) Handler {
+func updateDeputyContactDetails(client DeputyDetailsInformation, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		ctx := getContext(r)
 		app.PageName = "Manage deputy contact details"
