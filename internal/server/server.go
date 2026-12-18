@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/url"
+	"strings"
 
 	"github.com/ministryofjustice/opg-go-common/securityheaders"
 	"github.com/ministryofjustice/opg-go-common/telemetry"
@@ -57,7 +58,26 @@ func New(logger *slog.Logger, client Client, templates map[string]*template.Temp
 		})
 	})
 
-	return otelhttp.NewHandler(http.StripPrefix(envVars.Prefix, telemetry.Middleware(logger)(securityheaders.Use(mux))), "supervision-lay-deputy-hub")
+	securedMux := securityheaders.Use(allowSiriusFormAction(mux, envVars.SiriusPublicURL))
+	return otelhttp.NewHandler(http.StripPrefix(envVars.Prefix, telemetry.Middleware(logger)(securedMux)), "supervision-lay-deputy-hub")
+}
+
+func allowSiriusFormAction(next http.Handler, siriusPublicURL string) http.Handler {
+	u, err := url.Parse(siriusPublicURL)
+	origin := ""
+	if err == nil && (u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != "" && u.User == nil && (u.Path == "" || u.Path == "/") && u.RawQuery == "" && !u.ForceQuery && u.Fragment == "" {
+		origin = u.Scheme + "://" + u.Host
+	}
+
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if origin != "" {
+			policy := w.Header().Get("Content-Security-Policy")
+			policy = strings.Replace(policy, "form-action 'self';", "form-action 'self' "+origin+";", 1)
+			w.Header().Set("Content-Security-Policy", policy)
+		}
+
+		next.ServeHTTP(w, r)
+	})
 }
 
 func getContext(r *http.Request) sirius.Context {

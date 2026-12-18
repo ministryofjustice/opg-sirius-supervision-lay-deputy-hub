@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/ministryofjustice/opg-go-common/securityheaders"
 	"github.com/ministryofjustice/opg-sirius-lay-deputy-hub/internal/sirius"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
@@ -100,6 +101,14 @@ func TestPagesLoadSuccessfully(t *testing.T) {
 			assert.Equal(t, http.StatusOK, w.Code)
 		})
 	}
+}
+
+func TestSecurityHeadersAllowSiriusPublicURLForFormAction(t *testing.T) {
+	handler := securityheaders.Use(allowSiriusFormAction(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}), "http://localhost:8080"))
+	w := httptest.NewRecorder()
+	handler.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/", nil))
+
+	assert.Contains(t, w.Header().Get("Content-Security-Policy"), "form-action 'self' http://localhost:8080;")
 }
 
 func testTemplate(t *testing.T, name string) *template.Template {

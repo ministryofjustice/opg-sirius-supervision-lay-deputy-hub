@@ -4,6 +4,9 @@ build:
 build-dev:
 	docker compose -f docker-compose.yml -f docker/docker-compose.dev.yml build --no-cache --parallel lay-deputy-hub json-server
 
+build-sirius:
+	docker compose -f docker-compose.yml -f docker/docker-compose.sirius.yml build --no-cache --parallel lay-deputy-hub
+
 build-all:
 	docker compose build --parallel lay-deputy-hub cypress test-runner json-server
 
@@ -13,7 +16,7 @@ clean:
 dev-up: clean build-dev
 	docker compose -f docker-compose.yml -f docker/docker-compose.dev.yml up lay-deputy-hub watch-assets json-server
 
-dev-up-sirius: clean build-dev
+dev-up-sirius: clean build-sirius
 	docker compose -f docker-compose.yml -f docker/docker-compose.sirius.yml up lay-deputy-hub
 
 up-sirius:
