@@ -13,7 +13,7 @@
         </p>
         <div class="moj-timeline__description">
             <ul class="govuk-list govuk-list--bullet">
-                {{ if (.Event.PreviousStatus) }}
+                {{ if .Event.PreviousStatus }}
                 <li><b>Status</b> changed from <b>{{ .Event.PreviousStatus }}</b> to <b>{{ .Event.Status }}</b></li>
                     {{ else }}
                         <li><b>Status</b> set to <b>{{ .Event.Status }}</b></li>
