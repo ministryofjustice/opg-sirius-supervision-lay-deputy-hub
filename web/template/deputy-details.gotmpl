@@ -25,6 +25,15 @@
                     Record death of deputy
                 {{ end }}
             </a>
+            <a
+               href="{{ prefix (printf "/%d/manage-deputy-type" .DeputyDetails.ID) }}"
+                role="button"
+                draggable="false"
+                class="govuk-button moj-button-menu__item govuk-button--secondary"
+                id="change-deputy-type"
+                data-module="govuk-button">
+                Change deputy type
+            </a>
         </div>
     </header>
     <div id="overview">
