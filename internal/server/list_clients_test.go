@@ -56,7 +56,7 @@ func TestNavigateToClients(t *testing.T) {
 	w := httptest.NewRecorder()
 	r := httptest.NewRequest(http.MethodGet, "/333/clients", nil)
 
-	err := renderTemplateForClientTab(client, template)(app, w, r)
+	err := getClients(client, template)(app, w, r)
 
 	assert.NoError(err)
 	assert.Equal(http.StatusOK, w.Result().StatusCode)
@@ -90,7 +90,7 @@ func TestClientTabWithNoClients(t *testing.T) {
 	w := httptest.NewRecorder()
 	r := httptest.NewRequest(http.MethodGet, "/333/clients", nil)
 
-	err := renderTemplateForClientTab(client, template)(AppVars{}, w, r)
+	err := getClients(client, template)(AppVars{}, w, r)
 
 	assert.NoError(err)
 	assert.Equal(ListClientsVars{
@@ -108,7 +108,7 @@ func TestHandlesErrorReturnedByGetDeputyClients(t *testing.T) {
 	w := httptest.NewRecorder()
 	r := httptest.NewRequest(http.MethodGet, "/333/clients", nil)
 
-	returnedError := renderTemplateForClientTab(client, template)(AppVars{}, w, r)
+	returnedError := getClients(client, template)(AppVars{}, w, r)
 
 	assert.Equal(sirius.StatusError{Code: http.StatusInternalServerError}, returnedError)
 	assert.Zero(template.count)
