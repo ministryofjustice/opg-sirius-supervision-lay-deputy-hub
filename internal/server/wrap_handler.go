@@ -19,6 +19,20 @@ func (e Redirect) To() string {
 	return string(e)
 }
 
+type DeputyHubRedirect int
+
+func (e DeputyHubRedirect) Error() string {
+	return "redirect to " + e.To()
+}
+
+func (e DeputyHubRedirect) To() string {
+	return fmt.Sprintf("/supervision/deputies/%d", int(e))
+}
+
+func RedirectToDeputyHub(deputyID int) DeputyHubRedirect {
+	return DeputyHubRedirect(deputyID)
+}
+
 type StatusError int
 
 func (e StatusError) Error() string {
@@ -90,6 +104,20 @@ func wrapHandler(logger *slog.Logger, client LayDeputyHubClient, tmplError Templ
 					}
 
 					http.Redirect(w, r, envVars.SiriusPublicURL+"/auth"+redirect, http.StatusFound)
+					return
+				}
+
+				if redirect, ok := err.(DeputyHubRedirect); ok {
+					target := redirect.To()
+					u, parseErr := url.Parse(envVars.SiriusPublicURL)
+					if parseErr != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" || u.User != nil || (u.Path != "" && u.Path != "/") || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" {
+						http.Error(w, "Invalid deputy hub configuration", http.StatusInternalServerError)
+						return
+					}
+					u.Path = target
+					target = u.String()
+					fmt.Println(target)
+					http.Redirect(w, r, target, http.StatusFound) // #nosec G710 -- origin is trusted configuration and path contains only an integer ID
 					return
 				}
 

@@ -50,8 +50,8 @@
       "eveningNumber": "0115 2767825",
       "newsletter": false,
       "deputyType": {
-        "handle": "Lay",
-        "label": "Lay Deputy"
+        "handle": "PRO",
+        "label": "Professional Deputy"
       },
       "deputyNumber": 46382901,
       "middleName": "Jonathon",
@@ -111,7 +111,7 @@
       "eveningNumber": "0115 2767825",
       "newsletter": false,
       "deputyType": {
-        "handle": "Lay",
+        "handle": "LAY",
         "label": "Lay Deputy"
       },
       "deputyNumber": 46382902,
