@@ -35,7 +35,7 @@ type DeputyClientsClient interface {
 	GetDeputyClients(sirius.Context, sirius.ClientListParams) (sirius.ClientList, error)
 }
 
-func renderTemplateForClientTab(client DeputyClientsClient, tmpl Template) Handler {
+func getClients(client DeputyClientsClient, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		clients, err := client.GetDeputyClients(getContext(r), sirius.ClientListParams{
 			DeputyID: app.DeputyID(),
