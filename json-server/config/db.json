@@ -49,7 +49,10 @@
       "mobileNumber": "0771 2345678",
       "eveningNumber": "0115 2767825",
       "newsletter": false,
-      "deputyType": "PRO",
+      "deputyType": {
+        "handle": "PRO",
+        "label": "Professional Deputy"
+      },
       "deputyNumber": 46382901,
       "middleName": "Jonathon",
       "deputySubType": {
