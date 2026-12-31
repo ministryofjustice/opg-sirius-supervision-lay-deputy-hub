@@ -229,6 +229,8 @@ func GetTimelineValueForField(myFieldName string) string {
 		return "Status on case"
 	case "workPhoneNumber":
 		return "Daytime telephone number"
+	case "additionalNotes":
+		return "Additional information"
 
 	default:
 		return caser.String(myFieldName)

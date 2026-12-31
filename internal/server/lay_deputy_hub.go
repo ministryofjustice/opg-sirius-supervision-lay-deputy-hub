@@ -7,7 +7,7 @@ import (
 )
 
 type LayDeputyHubInformation interface {
-	GetDeputyClients(sirius.Context, sirius.ClientListParams) (sirius.ClientList, error)
+	GetDeputyClients(sirius.Context, sirius.ClientListParams, string) (sirius.ClientList, error)
 }
 
 type deputyHubVars struct {
@@ -24,7 +24,7 @@ func getDeputyDetails(client LayDeputyHubInformation, tmpl Template) Handler {
 			DeputyID: app.DeputyID(),
 		}
 
-		clientList, err := client.GetDeputyClients(ctx, params)
+		clientList, err := client.GetDeputyClients(ctx, params, "ACTIVE")
 		if err != nil {
 			return err
 		}

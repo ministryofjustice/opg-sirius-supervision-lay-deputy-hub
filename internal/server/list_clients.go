@@ -32,14 +32,14 @@ type Order struct {
 }
 
 type DeputyClientsClient interface {
-	GetDeputyClients(sirius.Context, sirius.ClientListParams) (sirius.ClientList, error)
+	GetDeputyClients(sirius.Context, sirius.ClientListParams, string) (sirius.ClientList, error)
 }
 
 func getClients(client DeputyClientsClient, tmpl Template) Handler {
 	return func(app AppVars, w http.ResponseWriter, r *http.Request) error {
 		clients, err := client.GetDeputyClients(getContext(r), sirius.ClientListParams{
 			DeputyID: app.DeputyID(),
-		})
+		}, "")
 		if err != nil {
 			return err
 		}

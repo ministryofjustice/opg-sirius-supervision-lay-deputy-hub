@@ -10,6 +10,7 @@ import (
 	"github.com/ministryofjustice/opg-sirius-lay-deputy-hub/internal/mocks"
 	"github.com/ministryofjustice/opg-sirius-lay-deputy-hub/internal/shared"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestDeputyClientsReturned(t *testing.T) {
@@ -153,7 +154,7 @@ func TestDeputyClientsReturned(t *testing.T) {
 		TotalClients: 1,
 	}
 
-	deputyClientDetails, err := client.GetDeputyClients(getContext(nil), ClientListParams{DeputyID: 1})
+	deputyClientDetails, err := client.GetDeputyClients(getContext(nil), ClientListParams{DeputyID: 1}, "")
 
 	assert.Equal(t, 1, deputyClientDetails.Metadata.TotalActiveClients)
 	assert.Equal(t, expectedResponse, deputyClientDetails)
@@ -186,4 +187,25 @@ func TestOrderDateDeserialization(t *testing.T) {
 		var order Order
 		assert.Error(t, json.Unmarshal([]byte(`{"orderDate":"not-a-date"}`), &order))
 	})
+}
+
+func TestOrderStatusSetsURLParams(t *testing.T) {
+	mockClient := &mocks.MockClient{}
+
+	client, _ := NewClient(mockClient, "http://localhost:3000")
+	json := `{}`
+
+	r := io.NopCloser(bytes.NewReader([]byte(json)))
+
+	mocks.GetDoFunc = func(req *http.Request) (*http.Response, error) {
+		assert.Contains(t, req.URL.String(), "filter=order-status:ACTIVE")
+		return &http.Response{
+			StatusCode: 200,
+			Body:       r,
+		}, nil
+	}
+
+	_, err := client.GetDeputyClients(getContext(nil), ClientListParams{2}, "ACTIVE")
+
+	require.NoError(t, err)
 }
