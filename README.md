@@ -21,6 +21,16 @@ To enable debugging and hot-reloading of Go files:
 
 Hot-reloading is managed independently and should happen seamlessly. Debugging is available on port :2345
 
+To run the lay deputy hub in the context of your local sirius environment:
+
+In opg-sirius:
+
+`make dev-up`
+
+In this repo:
+
+`make dev-up-sirius`
+
 ---
 
 ## Run *one* Cypress test headless (i.e. not in UI)

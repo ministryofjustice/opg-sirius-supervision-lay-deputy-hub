@@ -51,10 +51,15 @@ type ClientListParams struct {
 	DeputyID int
 }
 
-func (c *Client) GetDeputyClients(ctx Context, params ClientListParams) (ClientList, error) {
+func (c *Client) GetDeputyClients(ctx Context, params ClientListParams, orderStatus string) (ClientList, error) {
 	var clientList ClientList
+	var orderStatusFilter string
 
-	requestURL := fmt.Sprintf(shared.SupervisionAPIPath+"/v1/deputies/%d/clients", params.DeputyID)
+	if orderStatus != "" {
+		orderStatusFilter = fmt.Sprintf("?filter=order-status:%s", orderStatus)
+	}
+
+	requestURL := fmt.Sprintf(shared.SupervisionAPIPath+"/v1/deputies/%d/clients%s", params.DeputyID, orderStatusFilter)
 
 	req, err := c.newRequest(ctx, http.MethodGet, requestURL, nil)
 

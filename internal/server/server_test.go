@@ -42,7 +42,7 @@ func (m mockApiClient) DeleteDeputyDeathRecord(_ sirius.Context, deputyID int) e
 	return m.error
 }
 
-func (m mockApiClient) GetDeputyClients(_ sirius.Context, _ sirius.ClientListParams) (sirius.ClientList, error) {
+func (m mockApiClient) GetDeputyClients(_ sirius.Context, _ sirius.ClientListParams, _ string) (sirius.ClientList, error) {
 	return m.Clients, m.error
 }
 
